@@ -2,6 +2,8 @@
 
 # Regression Uncertainty Quantification Benchmark
 
+[![Website](https://img.shields.io/badge/website-results%20%26%20methods-3f51b5)](https://daneshselwal.github.io/Regression-UQ-Benchmark/)
+[![Website build](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/actions/workflows/pages.yml/badge.svg)](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2a78d6)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v2.0.0-1baf7a)](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/releases)
 ![Python](https://img.shields.io/badge/python-3-2a78d6)
@@ -13,6 +15,15 @@
 </div>
 
 <p align="center"><em>A reproducible benchmark of more than thirty uncertainty-quantification methods for tabular regression, wrapped around ten tuned regressors and presented through a case study on concrete compressive strength.</em></p>
+
+<p align="center"><strong>Project website (results, method guides with equations, case study):
+<a href="https://daneshselwal.github.io/Regression-UQ-Benchmark/">daneshselwal.github.io/Regression-UQ-Benchmark</a></strong></p>
+
+<p align="center"><sub><strong>Keywords:</strong> uncertainty quantification · conformal prediction · prediction intervals ·
+tabular regression · quantile regression · probabilistic regression · conformalized quantile regression (CQR) · CV+ ·
+jackknife+ · online conformal prediction (ACI, FACI, SAOCP) · weighted conformal prediction (NexCP) · CARD diffusion ·
+NGBoost · PGBM · IBUG · Treeffuser · XGBoost · LightGBM · CatBoost · GPBoost · TabNet · MAPIE · PUNCC · Optuna ·
+civil and environmental engineering</sub></p>
 
 ---
 
@@ -94,7 +105,9 @@ dataset (Section 9). Eight further datasets are provided as worked examples (Sec
 │       └── <phase>/                notebook and results/ (EXECUTED_*.ipynb, *.xlsx, run record)
 ├── examples/<dataset>_uncertainty_analysis/
 │                                   the eight additional datasets, organised like the Concrete folder
+├── mkdocs.yml                      website configuration (GitHub Pages)
 ├── docs/
+│   ├── index.md                    website overview; other pages are generated from this README and the guides
 │   ├── CHANGELOG_FIXES.md          every v2.0 correction: state before, reason, state after
 │   ├── DATASET_PARAMETERS.md       dataset-specific settings
 │   ├── KAGGLE_RUNS.md              how the Kaggle jobs are built and executed
@@ -102,7 +115,8 @@ dataset (Section 9). Eight further datasets are provided as worked examples (Sec
 ├── references/                     REFERENCES.md and key papers
 └── tools/
     ├── kaggle/                     Kaggle job builder and push queue
-    └── reports/                    summary, table and figure generators
+    ├── reports/                    summary, table and figure generators
+    └── site/                       build_pages.py: website pages from the README, method guides and references
 ```
 
 ## 4. Installation

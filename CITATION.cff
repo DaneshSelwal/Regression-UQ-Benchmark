@@ -11,6 +11,7 @@ version: "2.0.0"
 date-released: "2026-11-24"
 license: MIT
 repository-code: "https://github.com/DaneshSelwal/Regression-UQ-Benchmark"
+url: "https://daneshselwal.github.io/Regression-UQ-Benchmark/"
 keywords:
   - uncertainty quantification
   - conformal prediction
@@ -19,3 +20,19 @@ keywords:
   - probabilistic regression
   - gradient boosting
   - benchmark
+  - regression
+  - tabular data
+  - conformalized quantile regression
+  - online conformal prediction
+  - adaptive conformal inference
+  - predictive distribution
+  - CRPS
+  - XGBoost
+  - LightGBM
+  - CatBoost
+  - NGBoost
+  - TabNet
+  - MAPIE
+  - reproducible research
+  - civil engineering
+  - environmental engineering

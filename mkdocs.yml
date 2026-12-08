@@ -1,0 +1,89 @@
+site_name: Regression Uncertainty Quantification Benchmark
+site_description: >-
+  Reproducible benchmark of uncertainty quantification for tabular regression: conformal prediction,
+  quantile regression, predictive distributions, diffusion (CARD), online conformal and learned coverage
+  methods applied to nine tuned gradient-boosting and neural regressors on nine engineering and
+  environmental datasets.
+site_author: Danesh Selwal, Mahesh Pal
+site_url: https://daneshselwal.github.io/Regression-UQ-Benchmark/
+repo_url: https://github.com/DaneshSelwal/Regression-UQ-Benchmark
+repo_name: Regression-UQ-Benchmark
+edit_uri: edit/version2.0/docs/
+copyright: Copyright &copy; 2026 Danesh Selwal and Mahesh Pal — MIT License
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep orange
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      primary: indigo
+      accent: deep orange
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  keywords: >-
+    uncertainty quantification, conformal prediction, prediction intervals, regression,
+    tabular regression, quantile regression, probabilistic regression, predictive distribution,
+    conformalized quantile regression, CQR, CV+, jackknife+, online conformal prediction, ACI, FACI,
+    NexCP, adaptive coverage policies, CARD diffusion, NGBoost, PGBM, IBUG, Treeffuser, XGBoost,
+    LightGBM, CatBoost, GPBoost, TabNet, gradient boosting, MAPIE, PUNCC, Optuna, calibration, CRPS,
+    benchmark, reproducible research, civil engineering, hydrology, water quality, geotechnical engineering
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/DaneshSelwal/Regression-UQ-Benchmark
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.arithmatex: {generic: true}
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Overview: index.md
+  - Pipeline & evaluation: pipeline.md
+  - Method guides:
+      - "The eight notebooks": methods/index.md
+      - "NB1 · Hyperparameter tuning": methods/01_hyperparameter_tuning.md
+      - "NB2 · Quantile regression": methods/02_quantile_regression.md
+      - "NB3 · Predictive distributions": methods/03_probabilistic_distribution.md
+      - "NB4 · CARD (diffusion)": methods/04_probabilistic_distribution_card.md
+      - "NB5 · Conformal: MAPIE and PUNCC": methods/05_conformal_mapie_puncc.md
+      - "NB6 · Conformal: NexCP and online": methods/06_conformal_nexcp_online.md
+      - "NB7 · Adaptive coverage policies": methods/07_adaptive_coverage_policies.md
+      - "NB8 · Hyperspherical confidence mapping": methods/08_hyperspherical_confidence_mapping.md
+  - "Case study: Concrete": concrete.md
+  - Additional datasets: datasets.md
+  - Reproducibility: reproducibility.md
+  - v2.0 corrections: CHANGELOG_FIXES.md
+  - Dataset settings: DATASET_PARAMETERS.md
+  - Kaggle runs: KAGGLE_RUNS.md
+  - References: references.md
+  - Citation & authors: citation.md

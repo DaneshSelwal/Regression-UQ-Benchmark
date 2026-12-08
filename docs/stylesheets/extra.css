@@ -1,0 +1,23 @@
+/* Wider reading area for tables and figures */
+.md-grid { max-width: 1440px; }
+
+/* Figures: full width, caption set apart from body text */
+.md-typeset figure { margin: 1.6em 0 2em; max-width: 100%; }
+.md-typeset figure img { width: 100%; max-width: 820px; height: auto; border-radius: 4px; }
+.md-typeset figcaption { max-width: 820px !important; }
+.md-typeset figcaption {
+  max-width: 100%; margin: .7em 0 0; text-align: left; font-style: normal;
+  font-size: .74rem; line-height: 1.5; color: var(--md-default-fg-color--light);
+  border-left: 3px solid var(--md-primary-fg-color); padding: .2em 0 .2em .8em;
+}
+.md-typeset figcaption strong { color: var(--md-default-fg-color); }
+
+/* Tables: compact, numbers aligned */
+.md-typeset table:not([class]) { font-size: .7rem; }
+.md-typeset table:not([class]) th, .md-typeset table:not([class]) td { padding: .45em .9em; }
+.md-typeset table:not([class]) td:not(:first-child) { font-variant-numeric: tabular-nums; }
+
+/* Overview cards: 2 x 2 grid */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
