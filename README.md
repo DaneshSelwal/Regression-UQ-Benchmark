@@ -324,6 +324,8 @@ The eight boosted-tree models lie within 0.45 MPa of each other on the test set;
 target. The CV and test rankings do not agree (CatBoost is best in CV, HistGradientBoosting on the test set), which with 95
 test points is within sampling variation.
 
+<p align="center"><img src="docs/figures/concrete/fig1_point_accuracy.png" alt="Bar chart of test RMSE for each regressor" width="720"></p>
+
 ### 9.3 Regressor comparison under conformal prediction
 
 Twenty two-sided conformal methods (6 from notebook 5, 14 from notebook 6), applied to each of the nine regressors. Ranked
@@ -342,6 +344,10 @@ by median valid width.
 | 9 | TabNet | 5.75 | 19 / 20 | 70.5% – 100.0% | 24.79 | 2.47 | MAPIE split CP (20.75, 90.5%) |
 
 The only invalid conformal intervals are AlphaNet conformal on GradientBoosting (82.1%) and on TabNet (70.5%).
+
+<p align="center"><img src="docs/figures/concrete/fig2_interval_width_by_model.png" alt="Interval widths of the 20 conformal methods for each regressor" width="780"></p>
+
+Read the figure row by row: the tighter and further left a row sits, the sharper that regressor's intervals. The seven boosted-tree rows overlap almost completely; GradientBoosting is shifted right, and TabNet is roughly twice as wide.
 
 **Which regressor is sharpest under each method.** For every conformal method, the regressor with the narrowest valid
 interval and the runner-up:
@@ -378,10 +384,16 @@ regressors (90.5%–93.7%).
 HistGradientBoosting gives the narrowest valid interval for 13 of the 20 ranked methods, CatBoost for 3, LightGBM for 2, and
 XGBoost and NGBoost for 1 each.
 
+<p align="center"><img src="docs/figures/concrete/fig3_narrowest_regressor_count.png" alt="Number of conformal methods for which each regressor is narrowest" width="640"></p>
+
 ### 9.4 Regressor comparison under model-based and learned intervals
 
 90% intervals from quantile regression (notebook 2), CARD guided by each regressor (notebook 4) and adaptive coverage
 policies (notebook 7). **Bold ✗** marks coverage below the 84.9% validity threshold.
+
+<p align="center"><img src="docs/figures/concrete/fig4_coverage_heatmap.png" alt="Coverage of each regressor under quantile regression, CARD, conformal prediction and ACP" width="680"></p>
+
+Red cells fall short of 90%, blue cells exceed it. Only the conformal column is valid for every regressor; ACP over-covers, and quantile regression and CARD under-cover for almost every regressor.
 
 | Regressor | QR coverage | QR width | QR crossing rate | CARD coverage | CARD width | ACP coverage | ACP width | ACP learned level |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -421,6 +433,8 @@ and predicted uncertainty 0.18.
    lowest test RMSE.
 2. **Point accuracy carries over to interval width.** The two weakest point predictors give the widest intervals:
    GradientBoosting (median 13.82 MPa) and TabNet (24.79 MPa, 2.3 times HistGradientBoosting).
+
+<p align="center"><img src="docs/figures/concrete/fig5_accuracy_vs_width.png" alt="Test RMSE against median conformal interval width for each regressor" width="600"></p>
 3. **Model-based intervals depend on the regressor and mostly under-cover.** Quantile regression is valid only for XGBoost
    (90.5%, but 31.7 MPa wide) and TabNet. The tree models produce crossing quantiles at 79–100% of test points, and NGBoost and
    PGBM quantiles cover only 33% and 17%. CARD under-covers whichever regressor guides it (27–60%).
@@ -431,6 +445,26 @@ and predicted uncertainty 0.18.
    16.7–19.4 MPa: 40–50% wider than the conformal intervals of the same regressor.
 6. **Recommendation for Concrete.** Use HistGradientBoosting (or LightGBM) with a conformal wrapper. For example, ACI gives
    90.5% coverage at 9.49 MPa with HistGradientBoosting.
+
+### 9.6 Conclusion
+
+<p align="center"><img src="docs/figures/concrete/fig6_coverage_vs_width_summary.png" alt="Coverage against width for every regressor and approach on Concrete" width="760"></p>
+
+Each point is one regressor combined with one UQ approach. The useful region is the top left: coverage of at least 84.9%
+(shaded band) with a small width. Conformal prediction (blue) sits there for every gradient-boosted regressor, at
+roughly 9–14 MPa. Quantile regression, predictive distributions and CARD (orange) are either too narrow to cover 90% or,
+when they do cover, much wider. ACP (green) covers, but at 16–19 MPa.
+
+For the Concrete data this gives three practical conclusions:
+
+| Question | Answer from the Concrete case study |
+|---|---|
+| Which regressor? | **HistGradientBoosting**: lowest test RMSE (2.81 MPa) and narrowest median conformal interval (10.98 MPa). LightGBM, NGBoost, CatBoost, PGBM, XGBoost and GPBoost are close behind (within 9%). Avoid TabNet. |
+| Which kind of interval? | A **conformal** interval. It is valid for every gradient-boosted regressor; model-based intervals depend on the regressor and mostly under-cover. |
+| What does this cost in width? | About **±5 MPa** around the predicted strength (a 90% interval of roughly 9.5–11 MPa), compared with a test-target standard deviation of 10.0 MPa. |
+
+These conclusions rest on one train/test split with 95 test mixes (Section 12); they are a starting point for model choice,
+not a general ranking of methods.
 
 ## 10. Additional datasets
 
@@ -461,6 +495,7 @@ Dataset-specific settings are listed in [`docs/DATASET_PARAMETERS.md`](docs/DATA
 | Run identifiers | Every Kaggle run is named `REG<DD>_<MM>_<YYYY>_<HH>_<MM>` and listed in [`docs/run_registry.tsv`](docs/run_registry.tsv); each `results/README.md` names its run |
 | Code changes | Every change against v1.2 is marked `# FIX <id>` and documented in [`docs/CHANGELOG_FIXES.md`](docs/CHANGELOG_FIXES.md) |
 | Result summaries | [`tools/reports/build_summary.py`](tools/reports/README.md) extracts the headline numbers of every notebook into `tools/reports/summary/<dataset>.json` without re-running any model |
+| README figures | `tools/reports/readme_figures.py` draws the figures in Section 9 from that summary into `docs/figures/concrete/` |
 | Known non-determinism | Optuna's search is not bit-reproducible; neural models (TabNet, CARD, ACP, HCM) depend on their seeds |
 
 **Release history**

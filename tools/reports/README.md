@@ -15,6 +15,7 @@ re-run.
 | `study.py <repo>` | Cross-dataset tables `results/benchmark_*.csv` and figures `docs/figures/fig_*.png/pdf` (pipeline, datasets, conformal explainer, validity tolerance, family validity, model-based coverage, ranking, ACP/HCM, recommended). |
 | `texblocks.py` | Shared LaTeX text: set-up and notation, methods with maths, evaluation protocol, limitations, future work. |
 | `paper_benchmark.py <repo>` | The cross-dataset paper `papers/benchmark/`. |
+| `readme_figures.py <repo> [dataset]` | The six figures of the main README's case study, from `summary/<dataset>.json`, into `docs/figures/<dataset>/`. |
 | `references.bib` | Bibliography used by every report. |
 
 `make_reports.py` also writes a README in every phase folder (`examples/<dataset>_uncertainty_analysis/<phase>/README.md`).
