@@ -72,20 +72,20 @@ extra_javascript:
 
 nav:
   - Overview: index.md
-  - Pipeline & evaluation: pipeline.md
+  - Pipeline & methods: pipeline.md
   - "How the results are produced": models.md
-  - "Main study: Concrete":
-      - Overview: concrete.md
-      - "01 · Hyperparameter tuning": methods/01_hyperparameter_tuning.md
-      - "02 · Quantile regression": methods/02_quantile_regression.md
-      - "03 · Predictive distributions": methods/03_probabilistic_distribution.md
-      - "04 · CARD (diffusion)": methods/04_probabilistic_distribution_card.md
-      - "05 · Conformal: MAPIE and PUNCC": methods/05_conformal_mapie_puncc.md
-      - "06 · Conformal: NexCP and online": methods/06_conformal_nexcp_online.md
-      - "07 · Adaptive coverage policies": methods/07_adaptive_coverage_policies.md
-      - "08 · Hyperspherical confidence mapping": methods/08_hyperspherical_confidence_mapping.md
-  - Examples:
-      - Overview: datasets.md
+  - "Main study":
+      - Concrete:
+          - Overview: concrete.md
+          - "01 · Hyperparameter tuning": methods/01_hyperparameter_tuning.md
+          - "02 · Quantile regression": methods/02_quantile_regression.md
+          - "03 · Predictive distributions": methods/03_probabilistic_distribution.md
+          - "04 · CARD (diffusion)": methods/04_probabilistic_distribution_card.md
+          - "05 · Conformal: MAPIE and PUNCC": methods/05_conformal_mapie_puncc.md
+          - "06 · Conformal: NexCP and online": methods/06_conformal_nexcp_online.md
+          - "07 · Adaptive coverage policies": methods/07_adaptive_coverage_policies.md
+          - "08 · Hyperspherical confidence mapping": methods/08_hyperspherical_confidence_mapping.md
+  - "Example datasets":
       - "Noise":
           - Overview: examples/noise/index.md
           - "01 · Hyperparameter tuning": examples/noise/01.md
@@ -166,10 +166,11 @@ nav:
           - "06 · Conformal: NexCP and online": examples/water_quality_wqi/06.md
           - "07 · Adaptive coverage policies": examples/water_quality_wqi/07.md
           - "08 · Hyperspherical confidence mapping": examples/water_quality_wqi/08.md
-  - Reproducibility: reproducibility.md
+  - Reproducibility:
+      - Overview: reproducibility.md
+      - Kaggle runs: KAGGLE_RUNS.md
+      - Dataset settings: DATASET_PARAMETERS.md
   - v2.0 corrections: CHANGELOG_FIXES.md
-  - Dataset settings: DATASET_PARAMETERS.md
-  - Kaggle runs: KAGGLE_RUNS.md
   - References: references.md
   - Authors: authors.md
   - Citation: citation.md

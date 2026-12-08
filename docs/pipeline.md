@@ -1,10 +1,22 @@
 ---
-title: "Pipeline & evaluation"
+title: "Pipeline & methods"
 description: >-
   Installation, quick start, the eight-notebook pipeline, the regressors and UQ methods with references, and the evaluation protocol (coverage, width, CRPS, PIT, binomial validity threshold).
 ---
 
-# Pipeline & evaluation
+# Pipeline & methods
+
+The benchmark asks four questions of every dataset:
+
+| # | Question |
+|:-:|---|
+| Q1 | How accurate is each regressor as a point predictor? |
+| Q2 | Does each regressor give valid 90% intervals under each UQ method? |
+| Q3 | Among valid intervals, which regressor gives the sharpest (narrowest) intervals? |
+| Q4 | Do model-based intervals (quantile regression, predictive distributions) reach their nominal coverage for each regressor? |
+
+**Scope.** Tabular, single-output regression. Each dataset has one fixed train/test split. Every interval method targets
+90% coverage ($\alpha = 0.1$), except HCM, which reports Gaussian 1σ/2σ/3σ intervals.
 
 ## Installation
 

@@ -1,26 +1,35 @@
 ---
-title: "Case study: Concrete compressive strength"
+title: "Concrete"
 description: >-
-  Prediction intervals for concrete compressive strength: nine tuned regressors compared under 20 conformal methods, quantile regression, predictive distributions, CARD and adaptive coverage policies.
+  Main study: prediction intervals for concrete compressive strength; nine tuned regressors compared under 20 conformal methods, quantile regression, predictive distributions, CARD and adaptive coverage policies.
 ---
 
-# Case study: Concrete compressive strength
+# Concrete
 
-All numbers in this section are read from the executed notebooks and Excel files in
-[`notebooks/concrete_uncertainty_analysis/`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/tree/version2.0/notebooks/concrete_uncertainty_analysis). The comparison is between
-**regressors**: for each UQ method, which model gives valid and sharp intervals.
+*Main study* · Civil engineering: concrete mix design
 
-## Dataset
+## Key results
 
-| Property | Value |
+* **Point accuracy:** HistGradientBoosting has the lowest test RMSE (2.81 MPa); the 9 regressors carried into the UQ notebooks span 2.81 MPa–5.75 MPa.
+* **Conformal prediction:** 178 of 180 method–regressor combinations are valid (coverage at least 84.9%, the 90% threshold for 95 test points); HistGradientBoosting gives the narrowest valid intervals (median width 10.98 MPa).
+* **Model-based intervals:** quantile regression is valid for 2 of 9 regressors and CARD for 0 of 9.
+
+## 1. Dataset and run
+
+<p class="table-caption" markdown="span">**Table 1.** Dataset and run.</p>
+
+| Item | Value |
 |---|---|
 | Domain | Civil engineering: concrete mix design |
 | Source | Provided by the project supervisor; original source to be documented |
 | Target | Compressive strength (`str`, MPa) |
-| Features (7) | Seven mix-design variables (see below) |
+| Features (7) | `C`, `mp`, `FA`, `CA`, `F`, `W_P`, `Adm` |
 | Train / test | 189 / 95 |
-| Test target | mean 36.2 MPa, standard deviation 10.0 MPa, range 21.6–65.3 MPa |
+| Test target | mean 36.24 MPa, standard deviation 10.03 MPa, range 21.60–65.34 MPa |
 | Validity threshold (n = 95) | 84.9% |
+| Runs | 17 Kaggle runs, `REG22_11_2026_17_57` to `REG24_11_2026_15_14` (each notebook's run record names its run; notebook 6 has one run per regressor) |
+
+<p class="table-caption" markdown="span">**Table 2.** Input variables of the Concrete data.</p>
 
 | Column | Interpreted meaning | Range (train + test) |
 |---|---|---|
@@ -36,10 +45,12 @@ The meanings are inferred from the column codes and value ranges; the water-to-p
 concrete mixes. They have not been confirmed against the original data record.
 ¹ All values but one are at most 10.3; a single training row has 4,095, probably a data-entry error, and is kept as supplied.
 
-## Point accuracy of the regressors
+## 2. Point accuracy of the regressors
 
 Tuned with Optuna (AutoSampler) by 5-fold CV on the training set; the pruner shown is the one selected for each model.
 Ranked by test RMSE (Kaggle run `REG22_11_2026_17_57`).
+
+<p class="table-caption" markdown="span">**Table 3.** Point accuracy of the tuned regressors.</p>
 
 | Regressor | Pruner | CV RMSE (MPa) | Test RMSE (MPa) | Test r |
 |---|---|--:|--:|--:|
@@ -60,13 +71,15 @@ test points is within sampling variation.
 
 <figure markdown="span">
   ![Bar chart of test RMSE for each regressor](figures/concrete/fig1_point_accuracy.png)
-  <figcaption>Bar chart of test RMSE for each regressor.</figcaption>
+  <figcaption markdown="span">**Figure 1.** Bar chart of test RMSE for each regressor.</figcaption>
 </figure>
 
-## Regressor comparison under conformal prediction
+## 3. Regressor comparison under conformal prediction
 
 Twenty two-sided conformal methods (6 from notebook 5, 14 from notebook 6), applied to each of the nine regressors. Ranked
 by median valid width.
+
+<p class="table-caption" markdown="span">**Table 4.** Regressors ranked by the median width of their valid conformal intervals.</p>
 
 | Rank | Regressor | Test RMSE | Valid methods | Coverage range | Median width (MPa) | Relative width | Narrowest valid interval (width, coverage) |
 |:-:|---|--:|:-:|:-:|--:|--:|---|
@@ -84,13 +97,15 @@ The only invalid conformal intervals are AlphaNet conformal on GradientBoosting 
 
 <figure markdown="span">
   ![Interval widths of the 20 conformal methods for each regressor](figures/concrete/fig2_interval_width_by_model.png)
-  <figcaption>Interval widths of the 20 conformal methods for each regressor.</figcaption>
+  <figcaption markdown="span">**Figure 2.** Interval widths of the 20 conformal methods for each regressor.</figcaption>
 </figure>
 
 Read the figure row by row: the tighter and further left a row sits, the sharper that regressor's intervals. The seven boosted-tree rows overlap almost completely; GradientBoosting is shifted right, and TabNet is roughly twice as wide.
 
 **Which regressor is sharpest under each method.** For every conformal method, the regressor with the narrowest valid
 interval and the runner-up:
+
+<p class="table-caption" markdown="span">**Table 5.** Narrowest valid regressor under each conformal method.</p>
 
 | Method | Narrowest regressor | Width (MPa) | Coverage | Runner-up (width) |
 |---|---|--:|--:|---|
@@ -126,20 +141,22 @@ XGBoost and NGBoost for 1 each.
 
 <figure markdown="span">
   ![Number of conformal methods for which each regressor is narrowest](figures/concrete/fig3_narrowest_regressor_count.png)
-  <figcaption>Number of conformal methods for which each regressor is narrowest.</figcaption>
+  <figcaption markdown="span">**Figure 3.** Number of conformal methods for which each regressor is narrowest.</figcaption>
 </figure>
 
-## Regressor comparison under model-based and learned intervals
+## 4. Regressor comparison under model-based and learned intervals
 
 90% intervals from quantile regression (notebook 2), CARD guided by each regressor (notebook 4) and adaptive coverage
 policies (notebook 7). **Bold ✗** marks coverage below the 84.9% validity threshold.
 
 <figure markdown="span">
   ![Coverage of each regressor under quantile regression, CARD, conformal prediction and ACP](figures/concrete/fig4_coverage_heatmap.png)
-  <figcaption>Coverage of each regressor under quantile regression, CARD, conformal prediction and ACP.</figcaption>
+  <figcaption markdown="span">**Figure 4.** Coverage of each regressor under quantile regression, CARD, conformal prediction and ACP.</figcaption>
 </figure>
 
 Red cells fall short of 90%, blue cells exceed it. Only the conformal column is valid for every regressor; ACP over-covers, and quantile regression and CARD under-cover for almost every regressor.
+
+<p class="table-caption" markdown="span">**Table 6.** Quantile regression, CARD and ACP for each regressor (90% target).</p>
 
 | Regressor | QR coverage | QR width | QR crossing rate | CARD coverage | CARD width | ACP coverage | ACP width | ACP learned level |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -154,6 +171,8 @@ Red cells fall short of 90%, blue cells exceed it. Only the conformal column is 
 | TabNet | 95.8% | 19.18 | 100% | **60.0%** ✗ | 6.55 | **84.2%** ✗ | 27.69 | 45.5% |
 
 **Predictive distributions (notebook 3).** Gaussian 90% intervals from each distribution:
+
+<p class="table-caption" markdown="span">**Table 7.** Predictive distributions (notebook 3): Gaussian 90% intervals.</p>
 
 | Distribution | RMSE | Coverage | Width (MPa) | CRPS | PIT diagnosis |
 |---|--:|--:|--:|--:|---|
@@ -171,7 +190,7 @@ Red cells fall short of 90%, blue cells exceed it. Only the conformal column is 
 coverage 51.6% / 80.0% / 91.6% at 1σ / 2σ / 3σ (Gaussian ideal 68.3% / 95.4% / 99.7%), Spearman correlation between error
 and predicted uncertainty 0.18.
 
-## Findings
+## 5. Findings
 
 1. **Choice of regressor.** With a conformal wrapper, the seven gradient-boosted models (HistGradientBoosting, LightGBM,
    NGBoost, CatBoost, PGBM, XGBoost, GPBoost) give valid intervals under all 20 methods, with median widths within 9% of each
@@ -182,7 +201,7 @@ and predicted uncertainty 0.18.
 
 <figure markdown="span">
   ![Test RMSE against median conformal interval width for each regressor](figures/concrete/fig5_accuracy_vs_width.png)
-  <figcaption>Test RMSE against median conformal interval width for each regressor.</figcaption>
+  <figcaption markdown="span">**Figure 5.** Test RMSE against median conformal interval width for each regressor.</figcaption>
 </figure>
 3. **Model-based intervals depend on the regressor and mostly under-cover.** Quantile regression is valid only for XGBoost
    (90.5%, but 31.7 MPa wide) and TabNet. The tree models produce crossing quantiles at 79–100% of test points, and NGBoost and
@@ -195,11 +214,11 @@ and predicted uncertainty 0.18.
 6. **Recommendation for Concrete.** Use HistGradientBoosting (or LightGBM) with a conformal wrapper. For example, ACI gives
    90.5% coverage at 9.49 MPa with HistGradientBoosting.
 
-## Conclusion
+## 6. Conclusion
 
 <figure markdown="span">
   ![Coverage against width for every regressor and approach on Concrete](figures/concrete/fig6_coverage_vs_width_summary.png)
-  <figcaption>Coverage against width for every regressor and approach on Concrete.</figcaption>
+  <figcaption markdown="span">**Figure 6.** Coverage against width for every regressor and approach on Concrete.</figcaption>
 </figure>
 
 Each point is one regressor combined with one UQ approach. The useful region is the top left: coverage of at least 84.9%
@@ -208,6 +227,8 @@ roughly 9–14 MPa. Quantile regression, predictive distributions and CARD (oran
 when they do cover, much wider. ACP (green) covers, but at 16–19 MPa.
 
 For the Concrete data this gives three practical conclusions:
+
+<p class="table-caption" markdown="span">**Table 8.** Conclusions for the Concrete data.</p>
 
 | Question | Answer from the Concrete case study |
 |---|---|
@@ -220,7 +241,7 @@ not a general ranking of methods.
 
 ## The notebooks
 
-Each page explains one notebook (what it does, the maths, worked examples) and gives its results on Concrete.
+The study runs eight notebooks in order. Each has its own page with what it does, the maths, worked examples and its results on Concrete:
 
 - [01 · Hyperparameter tuning](methods/01_hyperparameter_tuning.md)
 - [02 · Quantile regression](methods/02_quantile_regression.md)
@@ -230,3 +251,19 @@ Each page explains one notebook (what it does, the maths, worked examples) and g
 - [06 · Conformal: NexCP and online](methods/06_conformal_nexcp_online.md)
 - [07 · Adaptive coverage policies](methods/07_adaptive_coverage_policies.md)
 - [08 · Hyperspherical confidence mapping](methods/08_hyperspherical_confidence_mapping.md)
+
+## Files
+
+* Data, notebooks and results: [`notebooks/concrete_uncertainty_analysis/`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/tree/version2.0/notebooks/concrete_uncertainty_analysis); each notebook folder holds its `results/` with the Excel outputs and a run record naming the Kaggle run.
+* The notebooks exactly as they ran on Kaggle, with every cell output:
+
+    * 01 · Hyperparameter tuning: [`EXECUTED_Optuna_autosampler.ipynb`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/hyperparameter_tuning/results/EXECUTED_Optuna_autosampler.ipynb)
+    * 02 · Quantile regression: [`EXECUTED_Quantile_Regression.ipynb`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/quantile_regression/results/EXECUTED_Quantile_Regression.ipynb)
+    * 03 · Predictive distributions: [`EXECUTED_Probabilistic__Distribution.ipynb`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/probabilistic_distribution/results/EXECUTED_Probabilistic__Distribution.ipynb)
+    * 04 · CARD (diffusion): [`EXECUTED_Probabilistic__Distribution(CARD).ipynb`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/probabilistic_distribution_card/results/EXECUTED_Probabilistic__Distribution%28CARD%29.ipynb)
+    * 05 · Conformal: MAPIE and PUNCC: [`EXECUTED_Conformal Predictions(MAPIE,PUNCC).ipynb`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_mapie_puncc/results/EXECUTED_Conformal%20Predictions%28MAPIE,PUNCC%29.ipynb)
+    * 06 · Conformal: NexCP and online: [CatBoost](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_CatBoost.ipynb), [GPBoost](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_GPBoost.ipynb), [GradientBoosting](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_GradientBoosting.ipynb), [HistGradientBoosting](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_HistGradientBoosting.ipynb), [Lightgbm](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_Lightgbm.ipynb), [NGBoost](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_NGBoost.ipynb), [PGBM](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_PGBM.ipynb), [TabNet](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_TabNet.ipynb), [XGBoost](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_nexcp_adaptivecp_mfcs/results/EXECUTED_XGBoost.ipynb)
+    * 07 · Adaptive coverage policies: [`EXECUTED_Adaptive_Coverage_Policies(ACP).ipynb`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/conformal_predictions_adaptive_coverage_policies/results/EXECUTED_Adaptive_Coverage_Policies%28ACP%29.ipynb)
+    * 08 · Hyperspherical confidence mapping: [`EXECUTED_Hyperspherical_Confidence_Mapping(HCM).ipynb`](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/notebooks/concrete_uncertainty_analysis/hyperspherical_confidence_mapping_hcm/results/EXECUTED_Hyperspherical_Confidence_Mapping%28HCM%29.ipynb)
+
+Kaggle run identifiers and their status are listed in the [run registry](https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/docs/run_registry.tsv).

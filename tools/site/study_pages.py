@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json, math, re
 import figtext
+import keyresults
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +37,46 @@ EXAMPLES = {  # dataset -> (display name, unit of the target or "")
     "scour": ("Scour", ""), "sediment_load": ("Sediment load", ""), "streamflow": ("Streamflow", ""),
     "water_quality_ewqi": ("Water quality (EWQI)", ""), "water_quality_wqi": ("Water quality (WQI)", ""),
 }
+DOMAIN = {  # dataset -> (domain, target described)
+    "concrete": ("Civil engineering: concrete mix design", "Compressive strength"),
+    "noise": ("Environmental acoustics", "Equivalent continuous sound level"),
+    "pile": ("Geotechnical engineering: piles", "Pile capacity (`Total`)"),
+    "pile_settlement": ("Geotechnical engineering: piles", "Measured settlement"),
+    "scour": ("Hydraulic engineering", "Scour depth"),
+    "sediment_load": ("Hydrology", "Sediment load at time t"),
+    "streamflow": ("Hydrology / water quality", "Total dissolved solids"),
+    "water_quality_ewqi": ("Groundwater quality", "Pre-monsoon entropy water quality index"),
+    "water_quality_wqi": ("Water quality", "Water quality index"),
+}
+BLOB = "https://github.com/DaneshSelwal/Regression-UQ-Benchmark/blob/version2.0/"
+TABLE_TITLE = {
+    1: "Tuned regressors: cross-validated and test accuracy.",
+    2: "Quantile regression: raw 90% intervals.",
+    3: "Predictive distributions: 90% intervals and proper scores.",
+    4: "CARD guided by each regressor: 90% intervals and proper scores.",
+    5: "Conformal prediction with MAPIE and PUNCC: coverage / width of the 90% interval.",
+    6: "Weighted and online conformal prediction: coverage / width of the 90% interval.",
+    7: "Adaptive coverage policies: learned level, coverage and width.",
+    8: "Hyperspherical confidence mapping: calibration and accuracy.",
+}
+INTRO = {
+    1: "Tunes the ten regressors with Optuna (AutoSampler, eight pruners, 50 trials) by 5-fold cross-validation on the "
+       "training set, then evaluates the chosen settings once on the test set and explains them with SHAP, LIME and EBM.",
+    2: "Fits each regressor with the pinball loss at 13 quantile levels and reads the raw 90% interval from the 5% and 95% "
+       "quantiles; reports coverage, width, quantile crossing and CRPS.",
+    3: "Predictive distributions from NGBoost and PGBM (native), IBUG (on XGBoost and LightGBM) and Treeffuser (on each "
+       "regressor); scored with CRPS, NLL, PIT and calibration error.",
+    4: "CARD, a guided diffusion model, learns the conditional distribution of the target around each regressor's "
+       "prediction; 1,000 samples per test point.",
+    5: "Conformal prediction with a finite-sample coverage guarantee under exchangeability: split CP, CV+ and J+aB (MAPIE); "
+       "split CP, CV+ and CQR (PUNCC).",
+    6: "Weighted conformal prediction (NexCP) and online methods that update the interval radius as test points arrive "
+       "(ACI, FACI, SF-OGD, SAOCP, online split / CV+ / J+aB, MFCS, COP), with AlphaNet conformal and Extreme CP.",
+    7: "Adaptive coverage policies learn a per-point coverage level with e-value conformal sets, trading the fixed 90% "
+       "target for narrower intervals where the model is reliable.",
+    8: "A single network predicts the value and its uncertainty on a hypersphere (HCM); intervals at ±1σ, ±2σ and ±3σ.",
+}
+
 MODEL = {"HistGB": "HistGradientBoosting"}
 ORDER = ["CatBoost", "XGBoost", "LightGBM", "GPBoost", "GradientBoosting", "HistGB", "NGBoost", "PGBM", "TabNet", "RandomForest"]
 NICE = {"MAPIE SCP": "MAPIE split CP", "MAPIE CV+": "MAPIE CV+", "MAPIE J+aB": "MAPIE J+aB", "PUNCC SplitCP": "PUNCC split CP",
@@ -155,22 +196,108 @@ def results(S: dict, nb: int, unit: str) -> str:
     return "\n".join(L) + "\n"
 
 
+def table_caption(text: str, k: int, start: int = 1) -> tuple[str, int]:
+    """Put a numbered 'Table N.' caption above the first markdown table of a results block."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if line.startswith("| "):
+            lines.insert(i, f'<p class="table-caption" markdown="span">**Table {start}.** {TABLE_TITLE[k]}</p>\n')
+            return "\n".join(lines), start + 1
+    return text, start
+
+
+def number_figures(text: str, start: int = 1) -> tuple[str, int]:
+    """'<figcaption>X' -> '<figcaption markdown="span">**Figure N.** X', numbered in page order."""
+    count = [start]
+
+    def sub(m):
+        s = f'<figcaption markdown="span">**Figure {count[0]}.** '
+        count[0] += 1
+        return s
+    text = re.sub(r"<figcaption>", sub, text)
+    return text, count[0]
+
+
+def notebooks(folder_rel: str, phase: str) -> list[tuple[str, str]]:
+    """(label, GitHub link) of each executed notebook of a phase."""
+    d = ROOT / folder_rel / phase / "results"
+    return [(f.name, BLOB + f.relative_to(ROOT).as_posix().replace(" ", "%20").replace("(", "%28").replace(")", "%29"))
+            for f in sorted(d.glob("EXECUTED_*.ipynb"))]
+
+
+def run_codes(folder_rel: str) -> list[str]:
+    codes = set()
+    for f in (ROOT / folder_rel).glob("*/results/README.md"):
+        codes |= set(re.findall(r"REG\d\d_\d\d_\d{4}_\d\d_\d\d", f.read_text(encoding="utf-8")))
+    key = lambda c: tuple(int(x) for x in (c[9:13], c[6:8], c[3:5], c[14:16], c[17:19]))
+    return sorted(codes, key=key)
+
+
+def notebook_line(folder_rel: str, phase: str) -> str:
+    nbs = notebooks(folder_rel, phase)
+    record = BLOB + f"{folder_rel}/{phase}/results/README.md"
+    if len(nbs) == 1:
+        label, link = nbs[0]
+        return f"Notebook: [`{label}`]({link}) · run record: [`results/README.md`]({record})"
+    return (f"Notebooks: one executed notebook per regressor in [`{phase}/results/`]({TREE}{folder_rel}/{phase}/results) "
+            f"· run record: [`results/README.md`]({record})")
+
+
+def files_section(folder_rel: str, title: str) -> list[str]:
+    out = ["## Files", "",
+           f"* Data, notebooks and results: [`{folder_rel}/`]({TREE}{folder_rel}); each notebook folder holds its "
+           "`results/` with the Excel outputs and a run record naming the Kaggle run.",
+           "* The notebooks exactly as they ran on Kaggle, with every cell output:", ""]
+    for k, stem, phase, t in NB:
+        nbs = notebooks(folder_rel, phase)
+        if len(nbs) == 1:
+            out.append(f"    * {k:02d} · {t}: [`{nbs[0][0]}`]({nbs[0][1]})")
+        elif nbs:
+            out.append(f"    * {k:02d} · {t}: " + ", ".join(f"[{lab[9:-6]}]({link})" for lab, link in nbs))
+    out += ["", "Kaggle run identifiers and their status are listed in the "
+            f"[run registry]({BLOB}docs/run_registry.tsv)."]
+    return out
+
+
+def overview_head(S: dict, ds: str, title: str, role: str, unit: str, folder_rel: str, depth: str) -> list[str]:
+    D, n, st = S["data"], S["data"]["n_test"], S["data"]["target_stats"]
+    domain, target = DOMAIN[ds]
+    codes = run_codes(folder_rel)
+    u = f" {unit}" if unit else ""
+    head = [f"# {title}\n", f"*{role}* · {domain}\n", "## Key results\n"]
+    head += [f"* {b}" for b in keyresults.bullets(S, unit)] + [""]
+    head += ["## 1. Dataset and run\n",
+             '<p class="table-caption" markdown="span">**Table 1.** Dataset and run.</p>\n',
+             "| Item | Value |", "|---|---|",
+             f"| Domain | {domain} |",
+             f"| Target | {target} (`{D['target'].strip()}`{', ' + unit if unit else ''}) |",
+             f"| Features ({len(D['features'])}) | " + ", ".join(f"`{c}`" for c in D["features"]) + " |",
+             f"| Train / test | {D['n_train']} / {n} |",
+             f"| Test target | mean {num(st['mean'])}{u}, standard deviation {num(st['std'])}{u}, range {num(st['min'])}–{num(st['max'])}{u} |",
+             f"| Validity threshold (n = {n}) | {100 * threshold(n):.1f}% |",
+             f"| Runs | {len(codes)} Kaggle runs, `{codes[0]}` to `{codes[-1]}` (each notebook's run record names its run; notebook 6 has one run per regressor) |" if codes else "| Runs | – |",
+             ""]
+    return head
+
+
 def load(ds: str) -> dict:
     return json.loads((SUMMARY / f"{ds}.json").read_text())
 
 
 def main_study() -> None:
     S = load("concrete")
+    rel = "notebooks/concrete_uncertainty_analysis"
     for k, stem, phase, title in NB:
         p = DOCS / "methods" / f"{stem}.md"
         text = p.read_text(encoding="utf-8")
-        text = re.sub(r"^# NB\d · .*$", f"# {k:02d} · {title}", text, count=1, flags=re.M)
+        text = re.sub(r"^# NB\d · .*$", f"# {k:02d} · {title}\n\n*Concrete, main study*\n\n{notebook_line(rel, phase)}",
+                      text, count=1, flags=re.M)
+        res, _ = table_caption(results(S, k, "MPa"), k)
         figs = "\n" + figtext.section(S, k, "MPa", "../figures/concrete", "Concrete",
                                     lambda f: (DOCS / "figures" / "concrete" / f"{f}.png").exists())
         text += ("\n## Worked examples\n\n" + (WORKED / f"{k:02d}.md").read_text(encoding="utf-8")
-                 + f"\n## Results on Concrete\n\nFrom the executed notebook in "
-                 f"[`notebooks/concrete_uncertainty_analysis/{phase}/`]({TREE}notebooks/concrete_uncertainty_analysis/{phase}). "
-                 f"Units: MPa.\n\n" + results(S, k, "MPa") + figs)
+                 + f"\n## Results on Concrete\n\nUnits: MPa.\n\n" + res + figs)
+        text, _ = number_figures(text)
         p.write_text(text, encoding="utf-8")
 
 
@@ -181,36 +308,34 @@ def examples() -> list[tuple[str, str]]:
             continue
         S, d = load(ds), DOCS / "examples" / ds
         d.mkdir(parents=True, exist_ok=True)
-        D, n = S["data"], S["data"]["n_test"]
-        folder = f"{TREE}examples/{ds}_uncertainty_analysis"
-        st = D["target_stats"]
-        ov = [f"---\ntitle: \"{title}\"\n---\n", HEADER, f"# {title}\n",
-              f"An example dataset, run through the same eight notebooks as the [main study](../../concrete.md). "
-              f"The theory and worked examples of each notebook are on the main-study pages; the pages here give "
-              f"this dataset's results.\n",
-              "| Property | Value |", "|---|---|",
-              f"| Target | `{D['target'].strip()}` |", f"| Features ({len(D['features'])}) | " + ", ".join(f"`{c}`" for c in D["features"]) + " |",
-              f"| Train / test | {D['n_train']} / {n} |",
-              f"| Test target | mean {num(st['mean'])}, standard deviation {num(st['std'])}, range {num(st['min'])}–{num(st['max'])} |",
-              f"| Validity threshold (n = {n}) | {100 * threshold(n):.1f}% |",
-              f"| Files | [`examples/{ds}_uncertainty_analysis/`]({folder}) |", "",
-              "## Every interval at a glance", "",
-              f'<figure markdown="span">\n  ![Coverage and width of every 90% interval](../../figures/{ds}/c9_overall.png)\n  <figcaption>Coverage and relative width of every 90% interval on {title}.</figcaption>\n</figure>\n',
-              "**How to read it.** Each marker is one model × method interval. The green band is the coverage that is statistically "
-              "consistent with 90% on this test set; lower on the vertical axis means a sharper interval. The best intervals sit in the "
-              "green band and as low as possible.", "", "## Results by notebook", ""]
+        rel = f"examples/{ds}_uncertainty_analysis"
+        ov = [f"---\ntitle: \"{title}\"\n---\n", HEADER]
+        ov += overview_head(S, ds, title, "Example dataset", unit, rel, "../..")
+        ov += ["Figure 1 places every 90% interval of the eight notebooks on one chart.\n",
+               f'<figure markdown="span">\n  ![Coverage and width of every 90% interval](../../figures/{ds}/c9_overall.png)\n'
+               f"  <figcaption>Coverage and relative width of every 90% interval on {title}. Each marker is one regressor × method "
+               "interval; the green band is the coverage statistically consistent with 90% on this test set, and a lower "
+               "position means a sharper interval.</figcaption>\n</figure>\n",
+               f"The pipeline is the same as in the [main study](../../concrete.md); the theory and worked examples of each "
+               "notebook are on the main-study pages.\n",
+               "## The notebooks\n",
+               "The study runs eight notebooks. Each has its own page with this dataset's results:\n"]
+        ov += [f"- [{k:02d} · {t}]({k:02d}.md)" for k, stem, phase, t in NB] + [""]
+        ov += files_section(rel, title)
+        text, _ = number_figures("\n".join(ov) + "\n")
+        (d / "index.md").write_text(text, encoding="utf-8")
         for k, stem, phase, t in NB:
-            ov.append(f"- [{k:02d} · {t}]({k:02d}.md)")
-        (d / "index.md").write_text("\n".join(ov) + "\n", encoding="utf-8")
-        for k, stem, phase, t in NB:
+            res, _ = table_caption(results(S, k, unit), k)
             page = [f"---\ntitle: \"{title}: {t}\"\n---\n", HEADER, f"# {k:02d} · {t}\n",
-                    f'!!! info "Theory"\n    The method, its maths and worked examples are explained on the main-study page '
-                    f"[{k:02d} · {t}](../../methods/{stem}.md).\n",
-                    f"Executed notebook and Excel files: [`{phase}/`]({folder}/{phase}).\n",
-                    f"## Results on {title}\n", results(S, k, unit),
+                    f"*{title}, example dataset*\n", notebook_line(rel, phase) + "\n",
+                    f'!!! info "How the method works"\n    The method, its maths and worked examples are explained on the '
+                    f"main-study page: [{k:02d} · {t}](../../methods/{stem}.md).\n",
+                    INTRO[k] + "\n",
+                    f"## Results on {title}\n", res,
                     figtext.section(S, k, unit, f"../../figures/{ds}", title,
                                     lambda f, ds=ds: (DOCS / "figures" / ds / f"{f}.png").exists())]
-            (d / f"{k:02d}.md").write_text("\n".join(page), encoding="utf-8")
+            text, _ = number_figures("\n".join(page))
+            (d / f"{k:02d}.md").write_text(text, encoding="utf-8")
         made.append((ds, title))
     return made
 
@@ -218,9 +343,9 @@ def examples() -> list[tuple[str, str]]:
 def write_nav(made: list[tuple[str, str]]) -> None:
     y = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     start, end = y.index("  - \"Main study"), y.index("  - Reproducibility")
-    nav = ["  - \"Main study: Concrete\":", "      - Overview: concrete.md"]
-    nav += [f'      - "{k:02d} · {t}": methods/{stem}.md' for k, stem, _, t in NB]
-    nav += ["  - Examples:", "      - Overview: datasets.md"]
+    nav = ["  - \"Main study\":", "      - Concrete:", "          - Overview: concrete.md"]
+    nav += [f'          - "{k:02d} · {t}": methods/{stem}.md' for k, stem, _, t in NB]
+    nav += ["  - \"Example datasets\":"]
     for ds, title in made:
         nav += [f'      - "{title}":', f"          - Overview: examples/{ds}/index.md"]
         nav += [f'          - "{k:02d} · {t}": examples/{ds}/{k:02d}.md' for k, _, _, t in NB]
