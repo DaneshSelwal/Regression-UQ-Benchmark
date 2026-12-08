@@ -227,21 +227,8 @@ def write_nav(made: list[tuple[str, str]]) -> None:
     (ROOT / "mkdocs.yml").write_text(y[:start] + "\n".join(nav) + "\n" + y[end:], encoding="utf-8")
 
 
-def overview_links(made) -> None:
-    p = DOCS / "concrete.md"
-    t = p.read_text(encoding="utf-8")
-    t += "\n## The notebooks\n\nEach page explains one notebook (what it does, the maths, worked examples) and gives its results on Concrete.\n\n"
-    t += "\n".join(f"- [{k:02d} · {title}](methods/{stem}.md)" for k, stem, _, title in NB) + "\n"
-    p.write_text(t, encoding="utf-8")
-    p = DOCS / "datasets.md"
-    t = p.read_text(encoding="utf-8")
-    t += "\n## Results by dataset\n\n" + "\n".join(f"- [{title}](examples/{ds}/index.md)" for ds, title in made) + "\n"
-    p.write_text(t, encoding="utf-8")
-
-
 def build() -> None:
     main_study()
     made = examples()
-    overview_links(made)
     write_nav(made)
     print(f"study pages: 8 main-study notebooks, {len(made)} example datasets")

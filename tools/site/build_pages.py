@@ -1,7 +1,6 @@
 """Generate the website pages that are kept elsewhere in the repository.
 
-Sections 4–16 of the main README become the pages pipeline, concrete, datasets, reproducibility and
-citation (docs/index.md, the overview, is written by hand). The eight method guides (notebooks/<NN>_<phase>/README.md), the pipeline index (notebooks/README.md)
+The eight method guides (notebooks/<NN>_<phase>/README.md), the pipeline index (notebooks/README.md)
 and the reference list (references/REFERENCES.md) are the single source of their text. This script
 copies them into docs/ before `mkdocs build`, converting GitHub math syntax to MathJax syntax and
 rewriting relative links so that they resolve on the website. The generated files are not committed
@@ -78,98 +77,7 @@ def emit(src: Path, dst: Path) -> None:
     print(f"{src.relative_to(ROOT)} -> {dst.relative_to(ROOT)}")
 
 
-# Pages cut from the main README: page -> (title, description, README section numbers).
-README_PAGES = {
-    "pipeline.md": (
-        "Pipeline & evaluation",
-        "Installation, quick start, the eight-notebook pipeline, the regressors and UQ methods with references, "
-        "and the evaluation protocol (coverage, width, CRPS, PIT, binomial validity threshold).",
-        [4, 5, 6, 7, 8],
-    ),
-    "concrete.md": (
-        "Case study: Concrete compressive strength",
-        "Prediction intervals for concrete compressive strength: nine tuned regressors compared under 20 conformal "
-        "methods, quantile regression, predictive distributions, CARD and adaptive coverage policies.",
-        [9],
-    ),
-    "datasets.md": (
-        "Additional datasets",
-        "Eight further engineering and environmental regression datasets (noise, pile, pile settlement, scour, "
-        "sediment load, streamflow, water quality) run through the same uncertainty-quantification pipeline.",
-        [10],
-    ),
-    "reproducibility.md": (
-        "Reproducibility",
-        "Fixed splits, cross-validated tuning, executed notebooks, Kaggle run identifiers, release history, "
-        "limitations and roadmap of the regression uncertainty-quantification benchmark.",
-        [11, 12, 13],
-    ),
-    "citation.md": (
-        "Citation & authors",
-        "How to cite the Regression Uncertainty Quantification Benchmark; license, authors and acknowledgements.",
-        [14, 15, 16],
-    ),
-}
-# Where each README section lives on the website, for "Section N" cross-references.
-SECTION_PAGE = {n: page for page, (_, _, nums) in README_PAGES.items() for n in nums}
-
-
-def readme_sections() -> dict[int, tuple[str, str]]:
-    """Split README.md into {number: (heading, body)} at its '## N. Heading' lines."""
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    parts = re.split(r"^## (\d+)\. (.+)$", text, flags=re.M)
-    return {int(parts[i]): (parts[i + 1].strip(), parts[i + 2]) for i in range(1, len(parts), 3)}
-
-
-def slug(heading: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-")
-
-
-def readme_figures(text: str) -> str:
-    """Centred README images -> MkDocs figures with the alt text as caption."""
-    def fig(m: re.Match) -> str:
-        src, alt = m.group(1), m.group(2)  # README-relative; rewrite_links maps it into docs/
-        return f'<figure markdown="span">\n  ![{alt}]({src})\n  <figcaption>{alt}.</figcaption>\n</figure>'
-
-    return re.sub(r'<p align="center"><img src="([^"]+)" alt="([^"]+)"[^>]*></p>', fig, text)
-
-
-def build_readme_pages() -> None:
-    sections = readme_sections()
-    for page, (title, description, nums) in README_PAGES.items():
-        dst = DOCS / page
-        single = len(nums) == 1
-        out = [f"---\ntitle: \"{title}\"\ndescription: >-\n  {description}\n---\n", f"# {title}\n"]
-        for n in nums:
-            heading, body = sections[n]
-            if not single:
-                out.append(f"## {heading}\n")
-            # '### 9.1 Dataset' -> '## Dataset' on a one-section page, '### Dataset' otherwise
-            body = re.sub(r"^### \d+\.\d+ (.+)$", (r"## \1" if single else r"### \1"), body, flags=re.M)
-            out.append(body.strip() + "\n")
-        text = "\n".join(out)
-
-        def section_link(m: re.Match) -> str:
-            n = int(m.group(1))
-            target = SECTION_PAGE.get(n)
-            if target is None:
-                return m.group(0)
-            anchor = "" if len(README_PAGES[target][2]) == 1 else "#" + slug(sections[n][0])
-            href = ("" if target == page else target) + anchor
-            return f"[{sections[n][0].lower() if n != 9 else 'the case study'}]({href or '#'})"
-
-        text = convert_math(text)
-        text = readme_figures(text)
-        text = rewrite_links(text, ROOT / "README.md", dst)
-        text = re.sub(r"the evaluation protocol of Section 8", "the Section 8", text)
-        text = re.sub(r"\bSection (\d+)\b", section_link, text)
-        front, sep, rest = text.partition("\n---\n")
-        dst.write_text(front + sep + "\n" + HEADER.format(src="README.md") + rest, encoding="utf-8")
-        print(f"README.md sections {nums} -> {dst.relative_to(ROOT)}")
-
-
 def main() -> None:
-    build_readme_pages()
     emit(ROOT / "notebooks" / "README.md", DOCS / "methods" / "index.md")
     for guide in sorted((ROOT / "notebooks").glob("0[1-8]_*/README.md")):
         emit(guide, DOCS / "methods" / f"{guide.parent.name}.md")
