@@ -7,7 +7,7 @@ notebooks.
 ## 1. The pipeline at a glance
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["Dataset<br/>train.csv · test.csv"] --> T["01 · Optuna tuning<br/>10 regressors<br/>5-fold CV on train only"]
     T --> BP["best_params.json"]
     BP --> Q["02 · Quantile regression<br/>13 levels per model"]
@@ -29,7 +29,7 @@ of each later notebook, to report coverage and width. Notebook 08 is independent
 ```mermaid
 flowchart TB
     subgraph BOOST["Gradient-boosted trees: f(x) = Σ_m η·tree_m(x)"]
-      direction LR
+      direction TB
       t1["tree 1"] --> t2["tree 2<br/>fits residuals<br/>of tree 1"] --> t3["…"] --> tM["tree M"]
     end
     BOOST --> V1["XGBoost · LightGBM · CatBoost<br/>GradientBoosting · HistGB · GPBoost"]
@@ -54,7 +54,7 @@ RMSE is kept.
 ## 3. From a tuned model to an interval
 
 ```mermaid
-flowchart LR
+flowchart TB
     M["Tuned model f̂"] --> OOF["Out-of-fold residuals<br/>|y − f̂(x)| on training rows<br/>(model never saw the row)"]
     OOF --> Q["Conformal quantile q̂<br/>(weighted / online / e-value<br/>depending on the method)"]
     M --> PT["f̂(x) on a test point"]
@@ -69,7 +69,7 @@ output), that chooses the level α̃ for each point.
 ## 4. Quantile regression and CQR (notebooks 02, 05)
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x"] --> q05["model τ = 0.05"] & q50["… 13 levels …"] & q95["model τ = 0.95"]
     q05 & q50 & q95 --> S["Sort (rearrangement)<br/>→ no crossing"]
     S --> RAW["Raw interval<br/>[q̂0.05, q̂0.95] (02)"]
@@ -81,7 +81,7 @@ Thirteen separate models per regressor, one per quantile level, each trained wit
 ## 5. CARD diffusion (notebook 04)
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["Guide f̂(x)<br/>(any tuned model)"] --> N["Noise predictor ε_θ<br/>3 time-conditioned layers × 128"]
     X["x"] --> N
     YT["y_t (noisy target)"] --> N
@@ -96,7 +96,7 @@ toward the guide prediction while adding noise; the network learns to undo it.
 ## 6. Hyperspherical confidence mapping (notebook 08)
 
 ```mermaid
-flowchart LR
+flowchart TB
     X["x"] --> NET["MLP: 3 × 20 LeakyReLU"]
     NET --> R["R̂ (magnitude)"]
     NET --> D["d̂ (2-D direction)"]
