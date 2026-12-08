@@ -11,6 +11,7 @@ All numbers come from tools/reports/summary/<dataset>.json (extracted from the e
 from __future__ import annotations
 
 import json, math, re
+import figtext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -164,7 +165,8 @@ def main_study() -> None:
         p = DOCS / "methods" / f"{stem}.md"
         text = p.read_text(encoding="utf-8")
         text = re.sub(r"^# NB\d · .*$", f"# {k:02d} · {title}", text, count=1, flags=re.M)
-        figs = "".join(f'\n<figure markdown="span">\n  ![{f}](../figures/concrete/{f}.png)\n</figure>\n' for f in FIG.get(k, []))
+        figs = "\n" + figtext.section(S, k, "MPa", "../figures/concrete", "Concrete",
+                                    lambda f: (DOCS / "figures" / "concrete" / f"{f}.png").exists())
         text += ("\n## Worked examples\n\n" + (WORKED / f"{k:02d}.md").read_text(encoding="utf-8")
                  + f"\n## Results on Concrete\n\nFrom the executed notebook in "
                  f"[`notebooks/concrete_uncertainty_analysis/{phase}/`]({TREE}notebooks/concrete_uncertainty_analysis/{phase}). "
@@ -191,7 +193,12 @@ def examples() -> list[tuple[str, str]]:
               f"| Train / test | {D['n_train']} / {n} |",
               f"| Test target | mean {num(st['mean'])}, standard deviation {num(st['std'])}, range {num(st['min'])}–{num(st['max'])} |",
               f"| Validity threshold (n = {n}) | {100 * threshold(n):.1f}% |",
-              f"| Files | [`examples/{ds}_uncertainty_analysis/`]({folder}) |", "", "## Results by notebook", ""]
+              f"| Files | [`examples/{ds}_uncertainty_analysis/`]({folder}) |", "",
+              "## Every interval at a glance", "",
+              f'<figure markdown="span">\n  ![Coverage and width of every 90% interval](../../figures/{ds}/c9_overall.png)\n  <figcaption>Coverage and relative width of every 90% interval on {title}.</figcaption>\n</figure>\n',
+              "**How to read it.** Each marker is one model × method interval. The green band is the coverage that is statistically "
+              "consistent with 90% on this test set; lower on the vertical axis means a sharper interval. The best intervals sit in the "
+              "green band and as low as possible.", "", "## Results by notebook", ""]
         for k, stem, phase, t in NB:
             ov.append(f"- [{k:02d} · {t}]({k:02d}.md)")
         (d / "index.md").write_text("\n".join(ov) + "\n", encoding="utf-8")
@@ -200,7 +207,9 @@ def examples() -> list[tuple[str, str]]:
                     f'!!! info "Theory"\n    The method, its maths and worked examples are explained on the main-study page '
                     f"[{k:02d} · {t}](../../methods/{stem}.md).\n",
                     f"Executed notebook and Excel files: [`{phase}/`]({folder}/{phase}).\n",
-                    f"## Results on {title}\n", results(S, k, unit)]
+                    f"## Results on {title}\n", results(S, k, unit),
+                    figtext.section(S, k, unit, f"../../figures/{ds}", title,
+                                    lambda f, ds=ds: (DOCS / "figures" / ds / f"{f}.png").exists())]
             (d / f"{k:02d}.md").write_text("\n".join(page), encoding="utf-8")
         made.append((ds, title))
     return made
