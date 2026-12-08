@@ -69,21 +69,102 @@ extra_javascript:
 nav:
   - Overview: index.md
   - Pipeline & evaluation: pipeline.md
-  - Method guides:
-      - "The eight notebooks": methods/index.md
-      - "NB1 · Hyperparameter tuning": methods/01_hyperparameter_tuning.md
-      - "NB2 · Quantile regression": methods/02_quantile_regression.md
-      - "NB3 · Predictive distributions": methods/03_probabilistic_distribution.md
-      - "NB4 · CARD (diffusion)": methods/04_probabilistic_distribution_card.md
-      - "NB5 · Conformal: MAPIE and PUNCC": methods/05_conformal_mapie_puncc.md
-      - "NB6 · Conformal: NexCP and online": methods/06_conformal_nexcp_online.md
-      - "NB7 · Adaptive coverage policies": methods/07_adaptive_coverage_policies.md
-      - "NB8 · Hyperspherical confidence mapping": methods/08_hyperspherical_confidence_mapping.md
-  - "Case study: Concrete": concrete.md
-  - Additional datasets: datasets.md
+  - "Main study: Concrete":
+      - Overview: concrete.md
+      - "01 · Hyperparameter tuning": methods/01_hyperparameter_tuning.md
+      - "02 · Quantile regression": methods/02_quantile_regression.md
+      - "03 · Predictive distributions": methods/03_probabilistic_distribution.md
+      - "04 · CARD (diffusion)": methods/04_probabilistic_distribution_card.md
+      - "05 · Conformal: MAPIE and PUNCC": methods/05_conformal_mapie_puncc.md
+      - "06 · Conformal: NexCP and online": methods/06_conformal_nexcp_online.md
+      - "07 · Adaptive coverage policies": methods/07_adaptive_coverage_policies.md
+      - "08 · Hyperspherical confidence mapping": methods/08_hyperspherical_confidence_mapping.md
+  - Examples:
+      - Overview: datasets.md
+      - "Noise":
+          - Overview: examples/noise/index.md
+          - "01 · Hyperparameter tuning": examples/noise/01.md
+          - "02 · Quantile regression": examples/noise/02.md
+          - "03 · Predictive distributions": examples/noise/03.md
+          - "04 · CARD (diffusion)": examples/noise/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/noise/05.md
+          - "06 · Conformal: NexCP and online": examples/noise/06.md
+          - "07 · Adaptive coverage policies": examples/noise/07.md
+          - "08 · Hyperspherical confidence mapping": examples/noise/08.md
+      - "Pile":
+          - Overview: examples/pile/index.md
+          - "01 · Hyperparameter tuning": examples/pile/01.md
+          - "02 · Quantile regression": examples/pile/02.md
+          - "03 · Predictive distributions": examples/pile/03.md
+          - "04 · CARD (diffusion)": examples/pile/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/pile/05.md
+          - "06 · Conformal: NexCP and online": examples/pile/06.md
+          - "07 · Adaptive coverage policies": examples/pile/07.md
+          - "08 · Hyperspherical confidence mapping": examples/pile/08.md
+      - "Pile settlement":
+          - Overview: examples/pile_settlement/index.md
+          - "01 · Hyperparameter tuning": examples/pile_settlement/01.md
+          - "02 · Quantile regression": examples/pile_settlement/02.md
+          - "03 · Predictive distributions": examples/pile_settlement/03.md
+          - "04 · CARD (diffusion)": examples/pile_settlement/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/pile_settlement/05.md
+          - "06 · Conformal: NexCP and online": examples/pile_settlement/06.md
+          - "07 · Adaptive coverage policies": examples/pile_settlement/07.md
+          - "08 · Hyperspherical confidence mapping": examples/pile_settlement/08.md
+      - "Scour":
+          - Overview: examples/scour/index.md
+          - "01 · Hyperparameter tuning": examples/scour/01.md
+          - "02 · Quantile regression": examples/scour/02.md
+          - "03 · Predictive distributions": examples/scour/03.md
+          - "04 · CARD (diffusion)": examples/scour/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/scour/05.md
+          - "06 · Conformal: NexCP and online": examples/scour/06.md
+          - "07 · Adaptive coverage policies": examples/scour/07.md
+          - "08 · Hyperspherical confidence mapping": examples/scour/08.md
+      - "Sediment load":
+          - Overview: examples/sediment_load/index.md
+          - "01 · Hyperparameter tuning": examples/sediment_load/01.md
+          - "02 · Quantile regression": examples/sediment_load/02.md
+          - "03 · Predictive distributions": examples/sediment_load/03.md
+          - "04 · CARD (diffusion)": examples/sediment_load/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/sediment_load/05.md
+          - "06 · Conformal: NexCP and online": examples/sediment_load/06.md
+          - "07 · Adaptive coverage policies": examples/sediment_load/07.md
+          - "08 · Hyperspherical confidence mapping": examples/sediment_load/08.md
+      - "Streamflow":
+          - Overview: examples/streamflow/index.md
+          - "01 · Hyperparameter tuning": examples/streamflow/01.md
+          - "02 · Quantile regression": examples/streamflow/02.md
+          - "03 · Predictive distributions": examples/streamflow/03.md
+          - "04 · CARD (diffusion)": examples/streamflow/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/streamflow/05.md
+          - "06 · Conformal: NexCP and online": examples/streamflow/06.md
+          - "07 · Adaptive coverage policies": examples/streamflow/07.md
+          - "08 · Hyperspherical confidence mapping": examples/streamflow/08.md
+      - "Water quality (EWQI)":
+          - Overview: examples/water_quality_ewqi/index.md
+          - "01 · Hyperparameter tuning": examples/water_quality_ewqi/01.md
+          - "02 · Quantile regression": examples/water_quality_ewqi/02.md
+          - "03 · Predictive distributions": examples/water_quality_ewqi/03.md
+          - "04 · CARD (diffusion)": examples/water_quality_ewqi/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/water_quality_ewqi/05.md
+          - "06 · Conformal: NexCP and online": examples/water_quality_ewqi/06.md
+          - "07 · Adaptive coverage policies": examples/water_quality_ewqi/07.md
+          - "08 · Hyperspherical confidence mapping": examples/water_quality_ewqi/08.md
+      - "Water quality (WQI)":
+          - Overview: examples/water_quality_wqi/index.md
+          - "01 · Hyperparameter tuning": examples/water_quality_wqi/01.md
+          - "02 · Quantile regression": examples/water_quality_wqi/02.md
+          - "03 · Predictive distributions": examples/water_quality_wqi/03.md
+          - "04 · CARD (diffusion)": examples/water_quality_wqi/04.md
+          - "05 · Conformal: MAPIE and PUNCC": examples/water_quality_wqi/05.md
+          - "06 · Conformal: NexCP and online": examples/water_quality_wqi/06.md
+          - "07 · Adaptive coverage policies": examples/water_quality_wqi/07.md
+          - "08 · Hyperspherical confidence mapping": examples/water_quality_wqi/08.md
   - Reproducibility: reproducibility.md
   - v2.0 corrections: CHANGELOG_FIXES.md
   - Dataset settings: DATASET_PARAMETERS.md
   - Kaggle runs: KAGGLE_RUNS.md
   - References: references.md
-  - Citation & authors: citation.md
+  - Authors: authors.md
+  - Citation: citation.md

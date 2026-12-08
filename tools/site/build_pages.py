@@ -174,6 +174,8 @@ def main() -> None:
     for guide in sorted((ROOT / "notebooks").glob("0[1-8]_*/README.md")):
         emit(guide, DOCS / "methods" / f"{guide.parent.name}.md")
     emit(ROOT / "references" / "REFERENCES.md", DOCS / "references.md")
+    import study_pages
+    study_pages.build()
 
 
 if __name__ == "__main__":
