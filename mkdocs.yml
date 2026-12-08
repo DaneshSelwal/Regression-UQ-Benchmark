@@ -56,7 +56,11 @@ markdown_extensions:
   - footnotes
   - toc: {permalink: true}
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.arithmatex: {generic: true}
 
 extra_css:
@@ -69,6 +73,7 @@ extra_javascript:
 nav:
   - Overview: index.md
   - Pipeline & evaluation: pipeline.md
+  - "How the results are produced": models.md
   - "Main study: Concrete":
       - Overview: concrete.md
       - "01 · Hyperparameter tuning": methods/01_hyperparameter_tuning.md
