@@ -1,0 +1,1147 @@
+{
+ "tuning": {
+  "pruning": [
+   {
+    "model": "RandomForest",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 31,
+    "pruned": 19,
+    "best_cv_rmse": 29.485033,
+    "test_rmse": 32.735492,
+    "seconds": 306.8
+   },
+   {
+    "model": "RandomForest",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 29.485033,
+    "test_rmse": 32.735492,
+    "seconds": 106.9
+   },
+   {
+    "model": "RandomForest",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 29.485033,
+    "test_rmse": 32.735492,
+    "seconds": 0.3
+   },
+   {
+    "model": "RandomForest",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 21,
+    "pruned": 29,
+    "best_cv_rmse": 29.485057,
+    "test_rmse": 32.719438,
+    "seconds": 112.5
+   },
+   {
+    "model": "RandomForest",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 15,
+    "pruned": 35,
+    "best_cv_rmse": 29.485057,
+    "test_rmse": 32.719438,
+    "seconds": 69.3
+   },
+   {
+    "model": "RandomForest",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 23,
+    "pruned": 27,
+    "best_cv_rmse": 29.179534,
+    "test_rmse": 31.575474,
+    "seconds": 106.9
+   },
+   {
+    "model": "RandomForest",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 29.485033,
+    "test_rmse": 32.735492,
+    "seconds": 0.3
+   },
+   {
+    "model": "RandomForest",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 17,
+    "pruned": 33,
+    "best_cv_rmse": 29.133901,
+    "test_rmse": 31.831695,
+    "seconds": 245.7
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 22,
+    "pruned": 28,
+    "best_cv_rmse": 24.624127,
+    "test_rmse": 31.275525,
+    "seconds": 215.0
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 24.557364,
+    "test_rmse": 33.734067,
+    "seconds": 233.7
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 24.557364,
+    "test_rmse": 33.734067,
+    "seconds": 0.3
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 15,
+    "pruned": 35,
+    "best_cv_rmse": 24.969221,
+    "test_rmse": 32.709833,
+    "seconds": 68.4
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 12,
+    "pruned": 38,
+    "best_cv_rmse": 24.624127,
+    "test_rmse": 31.275525,
+    "seconds": 31.4
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 21,
+    "pruned": 29,
+    "best_cv_rmse": 24.303049,
+    "test_rmse": 31.406096,
+    "seconds": 183.0
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 24.557364,
+    "test_rmse": 33.734067,
+    "seconds": 0.5
+   },
+   {
+    "model": "GradientBoosting",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 23,
+    "pruned": 27,
+    "best_cv_rmse": 24.557364,
+    "test_rmse": 33.734067,
+    "seconds": 0.7
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 33,
+    "pruned": 17,
+    "best_cv_rmse": 23.217974,
+    "test_rmse": 30.567504,
+    "seconds": 219.9
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 22.54738,
+    "test_rmse": 28.743325,
+    "seconds": 194.0
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 22.54738,
+    "test_rmse": 28.743325,
+    "seconds": 0.4
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 19,
+    "pruned": 31,
+    "best_cv_rmse": 22.885342,
+    "test_rmse": 29.052359,
+    "seconds": 86.3
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 17,
+    "pruned": 33,
+    "best_cv_rmse": 22.54738,
+    "test_rmse": 28.743325,
+    "seconds": 0.2
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 14,
+    "pruned": 36,
+    "best_cv_rmse": 24.303808,
+    "test_rmse": 27.628065,
+    "seconds": 176.7
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 22.54738,
+    "test_rmse": 28.743325,
+    "seconds": 0.4
+   },
+   {
+    "model": "XGBoost",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 25,
+    "pruned": 25,
+    "best_cv_rmse": 22.54738,
+    "test_rmse": 28.743325,
+    "seconds": 7.3
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 21,
+    "pruned": 29,
+    "best_cv_rmse": 23.712926,
+    "test_rmse": 30.166636,
+    "seconds": 642.6
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.744885,
+    "test_rmse": 30.832935,
+    "seconds": 606.7
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.744885,
+    "test_rmse": 30.832935,
+    "seconds": 0.4
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 13,
+    "pruned": 37,
+    "best_cv_rmse": 23.712926,
+    "test_rmse": 30.166636,
+    "seconds": 0.3
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 13,
+    "pruned": 37,
+    "best_cv_rmse": 23.218389,
+    "test_rmse": 28.559452,
+    "seconds": 1064.6
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 19,
+    "pruned": 31,
+    "best_cv_rmse": 22.797054,
+    "test_rmse": 31.900289,
+    "seconds": 273.8
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.744885,
+    "test_rmse": 30.832935,
+    "seconds": 0.4
+   },
+   {
+    "model": "LightGBM",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 31,
+    "pruned": 19,
+    "best_cv_rmse": 23.744885,
+    "test_rmse": 30.832935,
+    "seconds": 0.7
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 26,
+    "pruned": 24,
+    "best_cv_rmse": 22.971241,
+    "test_rmse": 34.909616,
+    "seconds": 98.1
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.254149,
+    "test_rmse": 30.073639,
+    "seconds": 84.9
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.254149,
+    "test_rmse": 30.073639,
+    "seconds": 0.5
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 14,
+    "pruned": 36,
+    "best_cv_rmse": 23.663984,
+    "test_rmse": 32.608478,
+    "seconds": 28.7
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 17,
+    "pruned": 33,
+    "best_cv_rmse": 24.101711,
+    "test_rmse": 33.954364,
+    "seconds": 89.4
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 21,
+    "pruned": 29,
+    "best_cv_rmse": 22.988456,
+    "test_rmse": 31.792039,
+    "seconds": 38.1
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.254149,
+    "test_rmse": 30.073639,
+    "seconds": 0.4
+   },
+   {
+    "model": "GPBoost",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 26,
+    "pruned": 24,
+    "best_cv_rmse": 23.254149,
+    "test_rmse": 30.073639,
+    "seconds": 0.7
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 28,
+    "pruned": 22,
+    "best_cv_rmse": 26.316699,
+    "test_rmse": 27.157499,
+    "seconds": 880.7
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 26.484997,
+    "test_rmse": 26.462038,
+    "seconds": 706.8
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 26.484997,
+    "test_rmse": 26.462038,
+    "seconds": 0.2
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 17,
+    "pruned": 33,
+    "best_cv_rmse": 27.188392,
+    "test_rmse": 27.105573,
+    "seconds": 208.4
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 18,
+    "pruned": 32,
+    "best_cv_rmse": 26.316699,
+    "test_rmse": 27.157499,
+    "seconds": 62.0
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 23,
+    "pruned": 27,
+    "best_cv_rmse": 26.598219,
+    "test_rmse": 26.913694,
+    "seconds": 425.6
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 26.484997,
+    "test_rmse": 26.462038,
+    "seconds": 0.2
+   },
+   {
+    "model": "CatBoost",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 26,
+    "pruned": 24,
+    "best_cv_rmse": 26.484997,
+    "test_rmse": 26.462038,
+    "seconds": 0.4
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 22,
+    "pruned": 28,
+    "best_cv_rmse": 24.268272,
+    "test_rmse": 29.530166,
+    "seconds": 1613.4
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.610349,
+    "test_rmse": 29.185539,
+    "seconds": 2716.6
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.610349,
+    "test_rmse": 29.185539,
+    "seconds": 0.2
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 11,
+    "pruned": 39,
+    "best_cv_rmse": 24.619055,
+    "test_rmse": 30.294151,
+    "seconds": 288.6
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 12,
+    "pruned": 38,
+    "best_cv_rmse": 24.478676,
+    "test_rmse": 29.304239,
+    "seconds": 620.7
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 11,
+    "pruned": 39,
+    "best_cv_rmse": 24.23036,
+    "test_rmse": 28.787921,
+    "seconds": 987.1
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 36,
+    "pruned": 14,
+    "best_cv_rmse": 23.891404,
+    "test_rmse": 28.789503,
+    "seconds": 1724.2
+   },
+   {
+    "model": "NGBoost",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 30,
+    "pruned": 20,
+    "best_cv_rmse": 23.610349,
+    "test_rmse": 29.185539,
+    "seconds": 0.8
+   },
+   {
+    "model": "TabNet",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 27,
+    "pruned": 23,
+    "best_cv_rmse": 38.719827,
+    "test_rmse": 48.676342,
+    "seconds": 1061.9
+   },
+   {
+    "model": "TabNet",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 35.00872,
+    "test_rmse": 85.140715,
+    "seconds": 970.8
+   },
+   {
+    "model": "TabNet",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 47,
+    "pruned": 3,
+    "best_cv_rmse": 35.00872,
+    "test_rmse": 85.140715,
+    "seconds": 0.2
+   },
+   {
+    "model": "TabNet",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 20,
+    "pruned": 30,
+    "best_cv_rmse": 38.719827,
+    "test_rmse": 48.676342,
+    "seconds": 0.2
+   },
+   {
+    "model": "TabNet",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 14,
+    "pruned": 36,
+    "best_cv_rmse": 33.960262,
+    "test_rmse": 38.859592,
+    "seconds": 1038.6
+   },
+   {
+    "model": "TabNet",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 24,
+    "pruned": 26,
+    "best_cv_rmse": 30.881557,
+    "test_rmse": 30.868891,
+    "seconds": 1112.2
+   },
+   {
+    "model": "TabNet",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 44,
+    "pruned": 6,
+    "best_cv_rmse": 35.00872,
+    "test_rmse": 85.140715,
+    "seconds": 0.4
+   },
+   {
+    "model": "TabNet",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 19,
+    "pruned": 31,
+    "best_cv_rmse": 37.01828,
+    "test_rmse": 114.616054,
+    "seconds": 720.2
+   },
+   {
+    "model": "HistGB",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 32,
+    "pruned": 18,
+    "best_cv_rmse": 23.574439,
+    "test_rmse": 34.206745,
+    "seconds": 185.0
+   },
+   {
+    "model": "HistGB",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.616324,
+    "test_rmse": 33.448083,
+    "seconds": 209.4
+   },
+   {
+    "model": "HistGB",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 48,
+    "pruned": 2,
+    "best_cv_rmse": 23.616324,
+    "test_rmse": 33.448083,
+    "seconds": 0.4
+   },
+   {
+    "model": "HistGB",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 19,
+    "pruned": 31,
+    "best_cv_rmse": 23.594959,
+    "test_rmse": 34.118301,
+    "seconds": 71.6
+   },
+   {
+    "model": "HistGB",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 9,
+    "pruned": 41,
+    "best_cv_rmse": 23.542497,
+    "test_rmse": 34.611199,
+    "seconds": 84.8
+   },
+   {
+    "model": "HistGB",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 20,
+    "pruned": 30,
+    "best_cv_rmse": 23.616324,
+    "test_rmse": 33.448083,
+    "seconds": 83.5
+   },
+   {
+    "model": "HistGB",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.616324,
+    "test_rmse": 33.448083,
+    "seconds": 0.4
+   },
+   {
+    "model": "HistGB",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 30,
+    "pruned": 20,
+    "best_cv_rmse": 23.616324,
+    "test_rmse": 33.448083,
+    "seconds": 48.9
+   },
+   {
+    "model": "PGBM",
+    "pruner": "Median",
+    "trials": 50,
+    "completed": 37,
+    "pruned": 13,
+    "best_cv_rmse": 23.333034,
+    "test_rmse": 29.612055,
+    "seconds": 2380.6
+   },
+   {
+    "model": "PGBM",
+    "pruner": "Nop",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.12433,
+    "test_rmse": 31.647659,
+    "seconds": 1266.0
+   },
+   {
+    "model": "PGBM",
+    "pruner": "Patient",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.12433,
+    "test_rmse": 31.647659,
+    "seconds": 0.3
+   },
+   {
+    "model": "PGBM",
+    "pruner": "Percentile",
+    "trials": 50,
+    "completed": 26,
+    "pruned": 24,
+    "best_cv_rmse": 22.728068,
+    "test_rmse": 29.375592,
+    "seconds": 853.6
+   },
+   {
+    "model": "PGBM",
+    "pruner": "SuccessiveHalving",
+    "trials": 50,
+    "completed": 19,
+    "pruned": 31,
+    "best_cv_rmse": 22.881826,
+    "test_rmse": 31.469957,
+    "seconds": 1703.8
+   },
+   {
+    "model": "PGBM",
+    "pruner": "Hyperband",
+    "trials": 50,
+    "completed": 30,
+    "pruned": 20,
+    "best_cv_rmse": 23.333034,
+    "test_rmse": 29.612055,
+    "seconds": 26.8
+   },
+   {
+    "model": "PGBM",
+    "pruner": "Threshold",
+    "trials": 50,
+    "completed": 50,
+    "pruned": 0,
+    "best_cv_rmse": 23.12433,
+    "test_rmse": 31.647659,
+    "seconds": 0.3
+   },
+   {
+    "model": "PGBM",
+    "pruner": "Wilcoxon",
+    "trials": 50,
+    "completed": 25,
+    "pruned": 25,
+    "best_cv_rmse": 23.585721,
+    "test_rmse": 30.481253,
+    "seconds": 1747.5
+   }
+  ],
+  "params": {
+   "RandomForest": {
+    "pruner": "Wilcoxon",
+    "params": {
+     "n_estimators": 300,
+     "criterion": "friedman_mse",
+     "max_depth": 10,
+     "min_samples_split": 5,
+     "min_samples_leaf": 1,
+     "min_weight_fraction_leaf": 0.0,
+     "max_features": 1.0,
+     "max_leaf_nodes": 50,
+     "min_impurity_decrease": 0.0,
+     "ccp_alpha": 0.05
+    }
+   },
+   "GradientBoosting": {
+    "pruner": "Hyperband",
+    "params": {
+     "loss": "squared_error",
+     "learning_rate": 0.05,
+     "n_estimators": 300,
+     "subsample": 1.0,
+     "criterion": "friedman_mse",
+     "min_samples_split": 5,
+     "min_samples_leaf": 0.01,
+     "min_weight_fraction_leaf": 0.01,
+     "max_depth": 3,
+     "min_impurity_decrease": 0.1,
+     "init": null,
+     "max_features": null,
+     "alpha": 0.1,
+     "max_leaf_nodes": 50,
+     "validation_fraction": 0.1,
+     "n_iter_no_change": 20,
+     "tol": 0.0001,
+     "ccp_alpha": 0.0
+    }
+   },
+   "XGBoost": {
+    "pruner": "Nop",
+    "params": {
+     "n_estimators": 500,
+     "learning_rate": 0.1,
+     "max_depth": 5,
+     "min_child_weight": 3,
+     "gamma": 0.1,
+     "subsample": 0.8,
+     "colsample_bytree": 0.9,
+     "colsample_bylevel": 0.9,
+     "reg_alpha": 1,
+     "reg_lambda": 5,
+     "objective": "reg:squarederror"
+    }
+   },
+   "LightGBM": {
+    "pruner": "Hyperband",
+    "params": {
+     "n_estimators": 300,
+     "learning_rate": 0.05,
+     "num_leaves": 15,
+     "max_depth": 3,
+     "min_child_samples": 5,
+     "subsample": 0.6,
+     "colsample_bytree": 0.7,
+     "reg_alpha": 1,
+     "reg_lambda": 1,
+     "min_child_weight": 0.01,
+     "bagging_freq": 0,
+     "objective": "regression"
+    }
+   },
+   "GPBoost": {
+    "pruner": "Median",
+    "params": {
+     "n_estimators": 200,
+     "learning_rate": 0.15,
+     "max_depth": 5,
+     "num_leaves": 63,
+     "min_child_samples": 5,
+     "subsample": 1.0,
+     "colsample_bytree": 0.9,
+     "reg_alpha": 1.0,
+     "reg_lambda": 1.0,
+     "min_child_weight": 1e-05
+    }
+   },
+   "CatBoost": {
+    "pruner": "Median",
+    "params": {
+     "iterations": 1000,
+     "learning_rate": 0.05,
+     "depth": 4,
+     "l2_leaf_reg": 5,
+     "border_count": 32,
+     "min_data_in_leaf": 5,
+     "rsm": 1.0,
+     "bagging_temperature": 0
+    }
+   },
+   "NGBoost": {
+    "pruner": "Nop",
+    "params": {
+     "n_estimators": 500,
+     "learning_rate": 0.03,
+     "natural_gradient": true,
+     "minibatch_frac": 1.0,
+     "col_sample": 0.9,
+     "Dist": "Normal",
+     "Score": "LogScore"
+    }
+   },
+   "TabNet": {
+    "pruner": "Hyperband",
+    "params": {
+     "n_d": 64,
+     "n_a": 32,
+     "n_steps": 3,
+     "gamma": 1.0,
+     "lambda_sparse": 0.01,
+     "mask_type": "entmax",
+     "n_shared": 1,
+     "n_independent": 2,
+     "scheduler_fn": "StepLR"
+    }
+   },
+   "HistGB": {
+    "pruner": "SuccessiveHalving",
+    "params": {
+     "learning_rate": 0.1,
+     "max_iter": 200,
+     "max_depth": 5,
+     "min_samples_leaf": 10,
+     "max_leaf_nodes": 63,
+     "l2_regularization": 0.1,
+     "max_bins": 64,
+     "early_stopping": false,
+     "validation_fraction": 0.2,
+     "n_iter_no_change": 10,
+     "loss": "squared_error"
+    }
+   },
+   "PGBM": {
+    "pruner": "Percentile",
+    "params": {
+     "n_estimators": 300,
+     "learning_rate": 0.05,
+     "max_leaves": 39,
+     "min_split_gain": 0.1,
+     "reg_lambda": 5.0,
+     "feature_fraction": 0.9,
+     "bagging_fraction": 0.9,
+     "tree_correlation": 0.0,
+     "min_data_in_leaf": 3,
+     "max_bin": 64,
+     "distribution": "laplace"
+    }
+   }
+  }
+ },
+ "acp_lambda": {
+  "LightGBM": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.487805,
+    "width": 27.177296
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.487805,
+    "width": 27.177296
+   },
+   {
+    "lambda": 50,
+    "target": 0.256291,
+    "coverage": 0.54878,
+    "width": 36.69455
+   }
+  ],
+  "CatBoost": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.45122,
+    "width": 30.584431
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.45122,
+    "width": 30.584431
+   },
+   {
+    "lambda": 50,
+    "target": 0.209417,
+    "coverage": 0.54878,
+    "width": 38.800068
+   }
+  ],
+  "HistGB": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.463415,
+    "width": 28.621645
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.463415,
+    "width": 28.621645
+   },
+   {
+    "lambda": 50,
+    "target": 0.239183,
+    "coverage": 0.52439,
+    "width": 37.758617
+   }
+  ],
+  "NGBoost": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.353659,
+    "width": 23.676184
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.353659,
+    "width": 23.676184
+   },
+   {
+    "lambda": 50,
+    "target": 0.308271,
+    "coverage": 0.463415,
+    "width": 34.421768
+   }
+  ],
+  "GPBoost": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.329268,
+    "width": 23.662022
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.329268,
+    "width": 23.662022
+   },
+   {
+    "lambda": 50,
+    "target": 0.304732,
+    "coverage": 0.54878,
+    "width": 34.222267
+   }
+  ],
+  "PGBM": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.439024,
+    "width": 28.315075
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.439024,
+    "width": 28.315075
+   },
+   {
+    "lambda": 50,
+    "target": 0.240361,
+    "coverage": 0.512195,
+    "width": 37.413219
+   }
+  ],
+  "XGBoost": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.487805,
+    "width": 26.602436
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.487805,
+    "width": 26.602436
+   },
+   {
+    "lambda": 50,
+    "target": 0.26476,
+    "coverage": 0.560976,
+    "width": 36.340557
+   }
+  ],
+  "GradientBoosting": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.426829,
+    "width": 30.247314
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.426829,
+    "width": 30.247314
+   },
+   {
+    "lambda": 50,
+    "target": 0.219276,
+    "coverage": 0.52439,
+    "width": 38.866234
+   }
+  ],
+  "TabNet": [
+   {
+    "lambda": 10,
+    "target": 0.001,
+    "coverage": 0.658537,
+    "width": 47.783924
+   },
+   {
+    "lambda": 20,
+    "target": 0.001,
+    "coverage": 0.658537,
+    "width": 47.783924
+   },
+   {
+    "lambda": 50,
+    "target": 0.011934,
+    "coverage": 0.658537,
+    "width": 48.320675
+   }
+  ]
+ }
+}

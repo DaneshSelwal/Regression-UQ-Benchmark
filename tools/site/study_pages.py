@@ -13,6 +13,7 @@ from __future__ import annotations
 import json, math, re
 import figtext
 import keyresults
+import pagetext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -128,17 +129,18 @@ def results(S: dict, nb: int, unit: str) -> str:
     elif nb == 2:
         L += [f"Raw 90% interval $[\\hat q_{{0.05}}, \\hat q_{{0.95}}]$ for each regressor. **Bold ✗**: coverage below the "
               f"validity threshold of {100 * threshold(n):.1f}% (n = {n}).", "",
-              f"| Regressor | Coverage | Width{u} | Crossing rate | CRPS{u} |", "|---|--:|--:|--:|--:|"]
+              f"| Regressor | Coverage | Width{u} | Crossing rate | CRPS{u} | NLL |", "|---|--:|--:|--:|--:|--:|"]
         for m in ordered(S["quantile_regression"]):
             v = S["quantile_regression"][m]
-            L.append(f"| {name(m)} | {cov(v['coverage90'], n)} | {num(v['width90'])} | {100 * v['crossing_rate']:.0f}% | {num(v['crps'])} |")
+            L.append(f"| {name(m)} | {cov(v['coverage90'], n)} | {num(v['width90'])} | {100 * v['crossing_rate']:.0f}% | {num(v['crps'])} | {num(v.get('nll'))} |")
     elif nb in (3, 4):
         key = "probabilistic" if nb == 3 else "card"
         L += [("Gaussian 90% interval $\\hat\\mu \\pm 1.645\\hat\\sigma$ of each distribution." if nb == 3 else
                "CARD guided by each tuned regressor; Gaussian 90% interval from the samples' mean and standard deviation.")
               + f" **Bold ✗**: coverage below {100 * threshold(n):.1f}%.", "",
-              f"| {'Distribution' if nb == 3 else 'Guide model'} | RMSE{u} | Coverage | Width{u} | CRPS{u} | PIT diagnosis |",
-              "|---|--:|--:|--:|--:|---|"]
+              (f"| Distribution | RMSE{u} | Coverage | Width{u} | CRPS{u} | PIT diagnosis |" if nb == 3 else
+               f"| Guide model | RMSE{u} | Coverage | Width{u} | CRPS{u} | PIT KS | MCE | RMSCE | PIT diagnosis |"),
+              "|---|--:|--:|--:|--:|---|" if nb == 3 else "|---|--:|--:|--:|--:|--:|--:|--:|---|"]
         items = S[key]
         def label(k):
             if nb == 4: return name(k)
@@ -147,8 +149,9 @@ def results(S: dict, nb: int, unit: str) -> str:
         for k in sorted(items, key=lambda k: items[k].get("crps_gauss") or 9e9):
             v = items[k]
             diag = (v.get("diagnosis") or "–").split(" (")[0]
+            extra = "" if nb == 3 else f"{num(v.get('pit_ks'))} | {num(v.get('mce'))} | {num(v.get('rmsce'))} | "
             L.append(f"| {label(k)} | {num(v['rmse'])} | {cov(v['coverage90_gauss'], n)} | {num(v['width90_gauss'])} | "
-                     f"{num(v.get('crps_gauss'))} | {diag} |")
+                     f"{num(v.get('crps_gauss'))} | {extra}{diag} |")
         L += ["", "Sorted by CRPS (lower is better)."]
     elif nb == 5:
         meths = ["MAPIE SCP", "MAPIE CV+", "MAPIE J+aB", "PUNCC SplitCP", "PUNCC CVPlus", "PUNCC CQR"]
@@ -192,7 +195,9 @@ def results(S: dict, nb: int, unit: str) -> str:
               f"| 95% interval width{u} | {num(h['Average_95Interval_Width'])} | |",
               f"| RMSE{u} | {num(h['RMSE'])} | |", f"| MAE{u} | {num(h['MAE'])} | |",
               f"| CRPS{u} | {num(h['Mean_CRPS'])} | |", f"| NLL | {num(h['Mean_Negative_LogLikelihood'])} | |",
-              f"| Spearman (abs. error vs σ̂) | {num(h['Spearman'])} | 1 |"]
+              f"| Spearman (abs. error vs σ̂) | {num(h['Spearman'])} | 1 |",
+              f"| Pearson (abs. error vs σ̂) | {num(h.get('Pearson'))} | 1 |",
+              f"| Regression ECE | {num(h.get('ECE_reg'))} | 0 |"]
     return "\n".join(L) + "\n"
 
 
@@ -280,6 +285,65 @@ def overview_head(S: dict, ds: str, title: str, role: str, unit: str, folder_rel
     return head
 
 
+def load_extra(ds: str) -> dict:
+    f = SUMMARY / f"{ds}_extra.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def extra_tables(ds: str, S: dict, k: int, unit: str, start: int) -> tuple[str, int]:
+    """Further result tables of notebooks 1 and 7, from tools/reports/summary/<dataset>_extra.json."""
+    X, u, out = load_extra(ds), (f" ({unit})" if unit else ""), []
+    if k == 1 and X.get("tuning"):
+        P = X["tuning"]["pruning"]
+        pr = sorted({r["pruner"] for r in P})
+        best = {}
+        for r in P:
+            if r["best_cv_rmse"] is not None:
+                best[r["model"]] = min(best.get(r["model"], 9e99), r["best_cv_rmse"])
+        out += [f'<p class="table-caption" markdown="span">**Table {start}.** The eight pruners over the ten regressors '
+                "(50 trials per study).</p>\n",
+                "| Pruner | Trials stopped early (mean) | Trials completed (mean) | Regressors where it reached the best CV RMSE | Tuning time, all regressors (s) |",
+                "|---|--:|--:|--:|--:|"]
+        for p_ in sorted(pr, key=lambda p_: -sum(1 for r in P if r["pruner"] == p_ and r["best_cv_rmse"] is not None
+                                                  and r["best_cv_rmse"] <= best[r["model"]] * (1 + 1e-9))):
+            rows = [r for r in P if r["pruner"] == p_]
+            wins = sum(1 for r in rows if r["best_cv_rmse"] is not None and r["best_cv_rmse"] <= best[r["model"]] * (1 + 1e-9))
+            out.append(f"| {p_} | {sum(100 * r['pruned'] / r['trials'] for r in rows) / len(rows):.0f}% | "
+                       f"{sum(r['completed'] for r in rows) / len(rows):.1f} | {wins} of {len(rows)} | "
+                       f"{sum(r['seconds'] or 0 for r in rows):,.0f} |")
+        out += ["", "A pruner stops a trial when its RMSE after the first folds is already poor compared with earlier trials. "
+                "Ties are counted for every pruner that reached the same lowest CV RMSE. The tuning times are those the "
+                "notebook recorded on its Kaggle CPU session.\n"]
+        start += 1
+        out += [f'<p class="table-caption" markdown="span">**Table {start}.** Selected hyperparameters of each regressor '
+                "(the setting with the lowest CV RMSE; fixed seeds and logging options omitted).</p>\n",
+                "| Regressor | Pruner | Hyperparameters |", "|---|---|---|"]
+        for m in ordered(X["tuning"]["params"]):
+            v = X["tuning"]["params"][m]
+            par = ", ".join(f"`{a}={b}`" for a, b in v["params"].items())
+            out.append(f"| {name(m)} | {v['pruner']} | {par} |")
+        out.append("")
+        start += 1
+    if k == 7 and X.get("acp_lambda"):
+        lams = sorted({r["lambda"] for rows in X["acp_lambda"].values() for r in rows})
+        out += [f'<p class="table-caption" markdown="span">**Table {start}.** ACP at every λ: learned level / realised '
+                f"coverage / width{u}.</p>\n",
+                "| Regressor | " + " | ".join(f"λ = {l}" for l in lams) + " |", "|---|" + "--:|" * len(lams)]
+        for m in ordered(X["acp_lambda"]):
+            by = {r["lambda"]: r for r in X["acp_lambda"][m]}
+            cells = [f"{100 * by[l]['target']:.0f}% / {100 * by[l]['coverage']:.1f}% / {num(by[l]['width'])}" if l in by else "–"
+                     for l in lams]
+            out.append(f"| {name(m)} | " + " | ".join(cells) + " |")
+        out += ["", "A larger λ penalises misses more, so the learned level, the coverage and the width all rise with λ.\n"]
+        start += 1
+    return "\n".join(out) + ("\n" if out else ""), start
+
+
+def explain(k: int) -> str:
+    return ("## What this notebook does\n\n" + pagetext.DOES[k] + "\n\n## How the results are read\n\n"
+            + "\n".join(f"* {b}" for b in pagetext.READ[k]) + "\n")
+
+
 def load(ds: str) -> dict:
     return json.loads((SUMMARY / f"{ds}.json").read_text())
 
@@ -292,11 +356,13 @@ def main_study() -> None:
         text = p.read_text(encoding="utf-8")
         text = re.sub(r"^# NB\d · .*$", f"# {k:02d} · {title}\n\n*Concrete, main study*\n\n{notebook_line(rel, phase)}",
                       text, count=1, flags=re.M)
-        res, _ = table_caption(results(S, k, "MPa"), k)
+        res, nxt = table_caption(results(S, k, "MPa"), k)
+        more, _ = extra_tables("concrete", S, k, "MPa", nxt)
         figs = "\n" + figtext.section(S, k, "MPa", "../figures/concrete", "Concrete",
                                     lambda f: (DOCS / "figures" / "concrete" / f"{f}.png").exists())
         text += ("\n## Worked examples\n\n" + (WORKED / f"{k:02d}.md").read_text(encoding="utf-8")
-                 + f"\n## Results on Concrete\n\nUnits: MPa.\n\n" + res + figs)
+                 + "\n## How the results are read\n\n" + "\n".join(f"* {b}" for b in pagetext.READ[k])
+                 + f"\n\n## Results on Concrete\n\nUnits: MPa.\n\n" + res + "\n" + more + figs)
         text, _ = number_figures(text)
         p.write_text(text, encoding="utf-8")
 
@@ -325,13 +391,14 @@ def examples() -> list[tuple[str, str]]:
         text, _ = number_figures("\n".join(ov) + "\n")
         (d / "index.md").write_text(text, encoding="utf-8")
         for k, stem, phase, t in NB:
-            res, _ = table_caption(results(S, k, unit), k)
+            res, nxt = table_caption(results(S, k, unit), k)
+            more, _ = extra_tables(ds, S, k, unit, nxt)
             page = [f"---\ntitle: \"{title}: {t}\"\n---\n", HEADER, f"# {k:02d} · {t}\n",
                     f"*{title}, example dataset*\n", notebook_line(rel, phase) + "\n",
                     f'!!! info "How the method works"\n    The method, its maths and worked examples are explained on the '
                     f"main-study page: [{k:02d} · {t}](../../methods/{stem}.md).\n",
-                    INTRO[k] + "\n",
-                    f"## Results on {title}\n", res,
+                    explain(k),
+                    f"## Results on {title}\n", res, more,
                     figtext.section(S, k, unit, f"../../figures/{ds}", title,
                                     lambda f, ds=ds: (DOCS / "figures" / ds / f"{f}.png").exists())]
             text, _ = number_figures("\n".join(page))

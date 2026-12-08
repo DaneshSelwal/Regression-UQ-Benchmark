@@ -10,10 +10,17 @@ import math
 import statistics as st
 
 FIGS = {
-    1: [("c1_rmse", "Cross-validated and test RMSE of every tuned model",
-         "Filled dots are the CV RMSE on the training data, the number used to choose the settings. Open dots are the "
-         "test RMSE, measured once after the choice. Short grey lines mean the CV estimate was honest. The ★ marks the "
-         "model with the lowest CV RMSE."),
+    1: [("c1_rmse", "Cross-validated and test RMSE of every tuned regressor",
+         "Each regressor has two bars. The blue bar is the 5-fold cross-validated RMSE on the training data: the number "
+         "Optuna minimised to choose the settings. The orange bar is the RMSE on the test set, measured once after the "
+         "choice. Models are sorted by test RMSE, best on the left. The dashed line is the standard deviation of the test "
+         "target, i.e. the RMSE of always predicting the mean: a useful model sits well below it. When the two bars of a "
+         "model are close, the cross-validation estimate was a fair guide to performance on new data."),
+        ("c1_pruning", "What the eight Optuna pruners did",
+         "Left: the share of the 50 trials of a study that the pruner stopped early (after poor results on the first CV "
+         "folds), averaged over the ten models. Right: for how many of the ten models the pruner's study reached that "
+         "model's lowest CV RMSE. An aggressive pruner saves time but can stop a trial that would have become the best; "
+         "a pruner with many wins and a high pruning rate is the efficient choice."),
         ("c1_pruners", "Effect of the Optuna pruner on the best CV RMSE",
          "Each row is a model, each column a pruner. A cell shows how much worse that pruner's best setting was than the "
          "model's best pruner. Pale rows mean the pruner hardly matters for that model."),
@@ -27,22 +34,26 @@ FIGS = {
         ("c1_search", "Search-space size against the trial budget",
          "Grey bars are the number of combinations a full grid search would need; the blue line is the 50 trials the "
          "AutoSampler used per study.")],
-    2: [("c2_qr", "Quantile regression: coverage, width, crossing and CRPS per model",
-         "Left panel: the dashed line is the 90% target and the green band is the range that is statistically "
-         "consistent with 90% on this test set. Green dots are valid, orange dots are not. The crossing panel shows "
-         "the share of test points whose 13 quantile predictions were out of order before sorting.")],
+    2: [("c2_qr", "Quantile regression: coverage, width, crossing and CRPS of every regressor",
+         "Top left: coverage of the raw 90% interval. The dashed line is the 90% target and the green band the range that "
+         "is statistically consistent with 90% for this number of test points. Green bars are valid, orange bars are not. "
+         "Top right: the mean width of the interval; a narrow interval is only useful if its bar on the left is green. "
+         "Bottom left: the share of test points whose 13 separately fitted quantiles came out in the wrong order (for "
+         "example the 60% quantile below the 40% one); the notebook sorts them before scoring. Bottom right: the CRPS of "
+         "the whole quantile set, lower is better.")],
     3: [("c3_prob", "Predictive distributions: coverage, width, CRPS and RMSE",
          "Colours give the family: orange = native NGBoost/PGBM Gaussian, blue = IBUG, aqua = Treeffuser. Width and CRPS "
-         "are on log scales because Treeffuser can be orders of magnitude wider."),
+         "are on log scales because Treeffuser can be orders of magnitude wider. Read the coverage panel first: a "
+         "distribution is only useful if its bar reaches the green band."),
         ("c3_pit", "PIT histograms of every distribution",
          "If a distribution is right, its PIT values are uniform and the bars follow the dashed line at 1. A U shape "
          "(tall outer bars) means the distribution is too narrow (over-confident); a hump in the middle means it is too "
          "wide.")],
     4: [("c4_card", "CARD guided by each tuned model: coverage, width, CRPS",
-         "Same layout as the quantile-regression figure. Orange dots fall below the validity threshold."),
+         "Same layout as the quantile-regression figure: green bars reach the validity threshold, orange bars fall below it."),
         ("c4_crps_vs_qr", "CRPS of CARD against quantile regression, per base model",
-         "Each line joins the same base model under the two approaches. Blue to the left of orange means CARD's "
-         "distribution scores better."),
+         "For each base model, the orange bar is the CRPS of its quantile regression (notebook 2) and the blue bar the "
+         "CRPS of CARD guided by the same model (notebook 4). A lower blue bar means CARD's distribution scores better."),
         ("c4_band", "CARD intervals on the test set (CatBoost guide)",
          "Each vertical bar is one test point's 90% interval, sorted by the measured value. Black dots are covered, "
          "orange dots are missed. Narrow bars with many orange dots are the signature of an over-confident "
@@ -62,8 +73,10 @@ FIGS = {
          "90% line. Right: the width each method chose for each point (log scale). Spikes are the method reacting to a "
          "run of misses.")],
     7: [("c7_acp", "ACP: learned target, realised coverage and width",
-         "Left: orange is the coverage the policy asked for (1 − α̃), blue the coverage it obtained. Compare the two "
-         "with each other, not with 90%. Right: ACP width against the 90% J+aB interval of notebook 5."),
+         "Left: the orange bar is the coverage level the policy learned to ask for (1 − α̃), the blue bar the coverage it "
+         "obtained on the test set. Compare the two bars with each other, not with the dashed 90% line. Right: the mean "
+         "width of the ACP interval (blue) next to the 90% jackknife+-after-bootstrap interval of the same model from "
+         "notebook 5 (grey)."),
         ("c7_lambda", "Effect of λ on coverage and width (CatBoost)",
          "Each dot is one λ. A larger λ makes a miss more expensive, so the learned target and the width both rise.")],
     8: [("c8_hcm", "HCM: coverage at 1, 2, 3 σ̂, point accuracy, and σ̂ against the actual error",
