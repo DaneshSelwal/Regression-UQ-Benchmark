@@ -44,16 +44,16 @@ with v2.0.
 | 6 | NexCP full uses a finite label grid | Intervals that reach the grid edge are lower bounds and are not ranked |
 | 7 | MFCS has no identified published source | It is reported as implemented in the original notebooks |
 
-## Roadmap
+## Python package
 
-The notebooks are a research pipeline whose methods cannot be imported into other code. The next stage is **`reguq`**
-(regression uncertainty quantification), a Python package that provides the verified methods of this benchmark as a tested,
-documented library:
+The notebooks are a research pipeline whose methods cannot be imported into other code. The Python package
+[`reguq`](https://daneshselwal.github.io/reguq/) (`pip install reguq`) provides the methods as a tested, documented library:
 
-- a common interface (`fit`, `calibrate`, `predict_interval`, `predict_distribution`) for every method family, wrapping any
-  scikit-learn-compatible regressor;
-- the [evaluation protocol](pipeline.md#evaluation-protocol) (coverage with sampling tolerance, relative width, CRPS, PIT, crossing rate) and the
-  regressor comparison as functions;
-- tests that check each method against the authors' reference implementation and against its theoretical coverage on
-  synthetic data;
-- repeated random splits with confidence intervals, and conditional-coverage diagnostics.
+- prediction intervals and predictive distributions for any scikit-learn-compatible regressor;
+- coverage (overall, by bin and by interval size), width, interval score, CRPS, PIT and the quantile crossing rate as
+  functions;
+- Monte-Carlo tests of each guarantee, and parity tests against the notebooks;
+- [`python -m reguq.benchmark`](https://daneshselwal.github.io/reguq/guide/benchmark/), which runs the eight notebooks on any
+  dataset and writes the same workbooks.
+
+Repeated random splits with confidence intervals are not included in version 1.1.1.

@@ -81,8 +81,9 @@ the NexCP weighted quantile, the online conformal updates, CARD, CQR, …); ever
 documented in [v2.0 corrections](docs/CHANGELOG_FIXES.md). The earlier versions remain on the branches `version1.2`,
 `version-1.1` and `version-1.0`.
 
-The notebooks repeat their helper code so that each one runs alone on Kaggle; moving the verified methods into the
-Python package [`reguq`](https://github.com/DaneshSelwal/reguq) is planned.
+The notebooks repeat their helper code so that each one runs alone on Kaggle. To use the methods in your own code, install
+the tested Python package [`reguq`](https://github.com/DaneshSelwal/reguq) (`pip install reguq`). It can also
+[run these eight notebooks](https://daneshselwal.github.io/reguq/guide/benchmark/) on any dataset.
 
 ## Citation
 
