@@ -132,6 +132,9 @@ Then proceed exactly as in jackknife+.
 **Why a random $B$?** The proof plays the same tournament on $n+1$ rows. In the imagined world with $n+1$ rows, the number of bootstrap samples
 that avoid the test row is random. Drawing $B$ from that distribution makes the test row fully interchangeable with the others.
 
+**Worked example.** Five bootstrap models. Row $i$, with $y_i=37$, is missing from the samples of models 2 and 5, which predict 33 and 35 for it. Their mean is 34, so
+$R_i=3$. At the new $x$ the same two models predict 30 and 31, with mean 30.5. Row $i$ votes for $30.5\pm3=[27.5,\ 33.5]$. The votes of all rows are combined as in the table above.
+
 Averaging many models also makes the predictor more stable and usually more accurate, which is why J+aB tends to be the sharpest method of notebook 5.
 
 ## How to read the result

@@ -42,7 +42,10 @@ Insert $\mathbf y=R\mathbf d$. The first term is proportional to $(\hat R-R)^2$ 
 **Step 3: where the outputs converge (our derivation).** Both terms are least-squares problems, the second with weights $R^2$. For a flexible network and unlimited data,
 
 $$
-\hat R^\star(x)=\mathbb E[R\mid x]=\sqrt2\;\mathbb E\bigl[\lvert Y\rvert\mid x\bigr],\qquad
+\hat R^\star(x)=\mathbb E[R\mid x]=\sqrt2\;\mathbb E\bigl[\lvert Y\rvert\mid x\bigr],
+$$
+
+$$
 \hat{\mathbf d}^\star(x)=\frac{\mathbb E[R^2\mathbf d\mid x]}{\mathbb E[R^2\mid x]}=\frac{\kappa(x)}{\sqrt2}\,(1,1),\qquad
 \kappa(x)=\frac{\mathbb E\bigl[Y\lvert Y\rvert\mid x\bigr]}{\mathbb E\bigl[Y^2\mid x\bigr]} .
 $$

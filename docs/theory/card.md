@@ -53,7 +53,10 @@ At the last step $\bar\alpha_T=4.0\times10^{-5}$, so $y_T$ is $\mathcal N(f,1)$ 
 **Step 3: one step back when $y_0$ is known.** By Bayes' rule, $p(u_{t-1}\mid u_t,u_0)\propto p(u_t\mid u_{t-1})\,p(u_{t-1}\mid u_0)$. The product of two Gaussians in $u_{t-1}$ is Gaussian; adding the precisions gives
 
 $$
-\mathbb E[u_{t-1}\mid u_t,u_0]=\gamma_0u_0+\gamma_1u_t,\qquad
+\mathbb E[u_{t-1}\mid u_t,u_0]=\gamma_0u_0+\gamma_1u_t,\qquad\mathrm{Var}(u_{t-1}\mid u_t,u_0)=\tilde\beta_t,
+$$
+
+$$
 \gamma_0=\frac{\beta_t\sqrt{\bar\alpha_{t-1}}}{1-\bar\alpha_t},\quad
 \gamma_1=\frac{(1-\bar\alpha_{t-1})\sqrt{\alpha_t}}{1-\bar\alpha_t},\quad
 \tilde\beta_t=\frac{1-\bar\alpha_{t-1}}{1-\bar\alpha_t}\,\beta_t .

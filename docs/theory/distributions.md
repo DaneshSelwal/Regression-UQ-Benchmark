@@ -137,6 +137,11 @@ the notebook finds: 21% coverage on Concrete.
 Tree 1: a leaf with $g=(4,6,5,9)$ and $\lambda=1$. Then $\bar g=6$, $\hat\sigma^2_g=4.67$, $\mu_{\text{leaf}}=6/1.25=4.8$ and $V_{\text{leaf}}=4.67/1.5625=2.99$. With $\eta=0.1$: $V=0.0299$. Tree 2: $g=(3,1,2)$ gives $\mu_{\text{leaf}}=1.5$, $V_{\text{leaf}}=0.5625$, and with $\varrho=0.023$
 $V=0.0349$. After two trees the prediction has moved by $-0.63$ and $\hat\sigma=0.19$.
 
+### Guarantee, reading and failure
+
+There is no coverage guarantee, and the general argument for likelihood methods does not help either: $V$ is not fitted to anything. Read $\hat\sigma$ as a *relative* signal, larger where leaves are inhomogeneous, and not as an error bar in target units. It fails most visibly with a small learning rate and well-fitted training rows. The PGBM authors provide
+`optimize_distribution`, which tunes the distribution and $\varrho$ on validation data; the notebook does not use it.
+
 ---
 
 ## IBUG
@@ -175,6 +180,10 @@ None in finite samples. If $k\to\infty$, $k/n\to0$ and the neighbourhoods shrink
 ### Worked example
 
 The five nearest mixes have strengths 31, 34, 36, 37, 42: mean 36, $\hat\sigma_{\text{raw}}=\sqrt{66/5}=3.63$. If the trees predict 37, the interval is $37\pm1.645\times3.63=[31.0,\ 43.0]$. It is centred on the model's prediction and not on the neighbours' mean.
+
+### Reading and failure
+
+A wide interval means that the trees put this row together with rows of very different strength. It fails when $k$ is large compared with the data, so that every row gets nearly the same neighbours and the same $\hat\sigma$, and for rows unlike any training row, whose "nearest" rows are not near. Rows held out for calibration are lost for training.
 
 ### What the code does
 

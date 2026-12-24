@@ -97,6 +97,9 @@ The guarantee becomes meaningful after thousands of steps.
 
 **Guarantee.** The paper bounds the *regret* on any time window: the average loss is close to that of the best slowly changing sequence of levels, with a gap that grows with the amount of drift (their Thm 3.1). Long-run coverage of exactly $\alpha$ is proved when $\eta$ and $\sigma$ shrink to zero over time. With constant values, as here, it is approximate.
 
+**Worked example.** Two experts with equal weights: a slow one ($\gamma=0.008$) at level 0.10 and a fast one ($\gamma=0.064$) at 0.06. The new error is large: only 4% of the past errors are at least as big, so $\beta_t=0.04$. Both levels were too high, and their losses are
+$0.9\times0.06=0.054$ and $0.9\times0.02=0.018$. With $\eta=9.8$ the weights become 0.41 and 0.59: the expert that was closer gains. Both experts register a miss and move to $0.0928$ and $0.0024$. The next level is $0.41\times0.0928+0.59\times0.0024=0.040$, so the next radius is the 96% quantile of the past errors.
+
 **In the code.** Eight steps $\gamma=0.001\cdot2^k$ for $k=0,\dots,7$; window length 100, which gives $\sigma=1/200$ and $\eta\approx9.8$. The level used is the **weighted average** of the experts' levels, as in the reference implementation. The theory draws one expert at random.
 
 ---
@@ -146,6 +149,9 @@ With $\eta=D$ the bound is $3/\sqrt T$: 0.31 for $T=95$ and 0.16 for $T=365$. Th
    combination, and there is no learning rate to choose.
 3. The weight of an expert is its positive bet times a prior that favours early birth times. The radius is the weighted average of the experts' radii.
 
+**Worked example.** *Lifetimes:* the experts born at $t=1,2,3,4$ live 8, 16, 8 and 32 steps; the one born at $t=8$ lives 64. *Betting:* an expert gains $0.5$ in its first step. It then bets $0.5/1\times1=0.5$. If it gains $0.3$ next, its wealth is $1+0.3\times0.5=1.15$ and its next bet is $(0.5+0.3)/2\times1.15=0.46$. An expert whose
+gains sum to less than zero gets weight 0.
+
 **Guarantee.** On *every* window of $k$ steps the total pinball loss exceeds that of the best fixed radius for that window by at most $15D\sqrt{k(\log T+1)}$ (their Prop. 4.1). This is what "strongly adaptive" means. The coverage bound (Thm 4.3) is proved for a variant that draws one expert at random and depends on how smoothly the
 weights change; the notebook uses the averaged version, as the reference code does.
 
@@ -161,6 +167,8 @@ These names appear in the notebook. Several of them are **not** feedback methods
 | MFCS split | The same computation; the results are identical | No |
 | Online CV+, online J+aB | [CV+ / J+aB](cv-plus.md) votes, plus one vote $\hat f(x_t)\pm s_r$ for every past test error $s_r$ | Yes: the calibration set grows |
 | MFCS full | For each $t$: refit the model on the training rows and all revealed test rows, recompute 5-fold errors, take their conformal quantile | Yes: model and radius are rebuilt |
+
+**Worked example.** Concrete has 189 training rows. Online split uses the $\lceil0.9\times190\rceil=171$st smallest out-of-fold error for *every* test row. Online CV+ at the 41st test row has $189+40=229$ votes on each side and uses rank $\lceil0.9\times230\rceil=207$. MFCS full at the same row fits a model on 229 rows, obtains 229 new out-of-fold errors, and also uses rank 207.
 
 **What can be said about their coverage.** If the training and test rows are exchangeable, each uses honest errors with a rank of $\lceil(n+1)(1-\alpha)\rceil$, so coverage near 90% is expected. No published theorem covers these exact constructions, and **no long-run guarantee applies**, because nothing corrects a persistent error. MFCS full also moves its test rows into
 training, which helps under slow drift.
