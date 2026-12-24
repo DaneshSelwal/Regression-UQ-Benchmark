@@ -7,6 +7,7 @@
 | **What** | Predict a whole distribution $`\hat F_x`$ for each test point, not only an interval |
 | **Guarantee** | None: the distribution is right only if the model describes the noise correctly |
 | **Reports** | μ̂, σ̂, Gaussian 90% interval μ̂ ± 1.645σ̂, NLL, CRPS with Hersbach decomposition, PIT histogram, calibration curve |
+| **Full mathematics** | [Predictive distributions](../../docs/theory/distributions.md): where each σ̂ comes from, step by step; [Metrics](../../docs/theory/metrics.md) |
 | **Notebook** | [`Probabilistic__Distribution.ipynb`](Probabilistic__Distribution.ipynb) |
 
 ## 1. The four methods

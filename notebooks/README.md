@@ -14,7 +14,7 @@ paths, plus the executed copies and results. The remaining eight datasets are in
 | 4 | [`04_probabilistic_distribution_card/`](04_probabilistic_distribution_card/) | [guide](04_probabilistic_distribution_card/README.md) | CARD diffusion guided by each tuned model |
 | 5 | [`05_conformal_mapie_puncc/`](05_conformal_mapie_puncc/) | [guide](05_conformal_mapie_puncc/README.md) | Split CP, CV+, J+aB (MAPIE); split CP, CV+, CQR (PUNCC) |
 | 6 | [`06_conformal_nexcp_online/`](06_conformal_nexcp_online/) | [guide](06_conformal_nexcp_online/README.md) | NexCP; ACI, FACI, SF-OGD, SAOCP, online split/CV+/J+aB, MFCS; COP; Extreme CP |
-| 7 | [`07_adaptive_coverage_policies/`](07_adaptive_coverage_policies/) | [guide](07_adaptive_coverage_policies/README.md) | Learned per-point coverage with e-value conformal sets |
+| 7 | [`07_adaptive_coverage_policies/`](07_adaptive_coverage_policies/) | [guide](07_adaptive_coverage_policies/README.md) | Learned coverage level with e-value conformal sets |
 | 8 | [`08_hyperspherical_confidence_mapping/`](08_hyperspherical_confidence_mapping/) | [guide](08_hyperspherical_confidence_mapping/README.md) | Single-network uncertainty (HCM) |
 
 Run notebook 1 first; notebooks 2–7 load its `best_params.pkl`; notebook 8 is independent. The `.md` file next to each

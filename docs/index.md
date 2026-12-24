@@ -24,6 +24,9 @@ confidence mapping).
 - **[Pipeline & methods](pipeline.md)**
   8 notebooks, one tuned parameter set, the formulas behind every method.
 
+- **[The mathematics](theory/index.md)**
+  Every method derived step by step: assumptions, proofs, worked examples, failure cases.
+
 - **[Reproducibility](reproducibility.md)**
   Kaggle runs, executed notebooks with all outputs, Excel results.
 

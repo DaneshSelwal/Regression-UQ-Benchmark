@@ -5,8 +5,9 @@
 | | |
 |---|---|
 | **What** | Conformal methods that do **not** need exchangeable data: NexCP (split, full, CV+, J+aB); online ACI, FACI, SF-OGD, SAOCP, online split / CV+ / J+aB, MFCS; COP; Extreme CP (one-sided) |
-| **Guarantee** | NexCP: $`1-\alpha`$ minus a drift term. Online: long-run average miscoverage → $`\alpha`$ for *any* sequence |
+| **Guarantee** | NexCP: $`1-\alpha`$ minus a drift term. ACI, SF-OGD, COP: long-run average miscoverage → $`\alpha`$ for *any* sequence (weak at a few hundred points). Online split, CV+, J+aB and MFCS: no long-run guarantee |
 | **Reports** | One summary sheet per family (coverage, width, CWC, notes), interval plots, GPD fits |
+| **Full mathematics** | [NexCP](../../docs/theory/nexcp.md), [Online methods](../../docs/theory/online.md), [Extreme CP](../../docs/theory/extreme.md): derivations and proofs |
 | **Notebook** | [`Conformal_Predictions(NEXCP, Adaptive CP, mfcs).ipynb`](<Conformal_Predictions(NEXCP, Adaptive CP, mfcs).ipynb>), run as one Kaggle job per base model |
 
 All methods start from **out-of-fold** training residuals (5-fold): each training row is scored by a model that never saw it
@@ -16,7 +17,7 @@ All methods start from **out-of-fold** training residuals (5-fold): each trainin
 
 ```math
 \hat q=\mathrm{Quantile}_{1-\alpha}\Bigl(\sum_{i=1}^n\tilde w_i\,\delta_{s_i}+\tilde w_{n+1}\,\delta_{+\infty}\Bigr),\qquad
-\tilde w_i=\frac{w_i}{\sum_j w_j+1},\quad w_i=\rho^{\,n+1-i},\ \rho=0.99
+\tilde w_i=\frac{w_i}{\sum_j w_j+1},\quad w_i=\rho^{\,n-i},\ \rho=0.99
 ```
 
 **Interpretation.** A weighted version of split conformal in which old residuals count less; the mass at $`+\infty`$ plays the role of
@@ -45,7 +46,7 @@ $`\bigl|\tfrac1T\sum_t\mathrm{err}_t-\alpha\bigr|\le\frac{\max(\alpha_1,1-\alpha
 | **SAOCP** | SF-OGD experts started at different times, combined by coin betting: low regret on every time window |
 | **Online split / MFCS Split** | Fixed radius: conformal quantile of the out-of-fold residuals (identical in the code) |
 | **Online CV+ / J+aB** | CV+ / J+aB whose calibration set grows with each revealed test residual |
-| **MFCS Full** | Refits the model on training data + revealed test points; radius from that refit's out-of-fold residuals (no published reference; kept as written) |
+| **MFCS Full** | Refits the model on training data + revealed test points; radius from that refit's out-of-fold residuals (kept as written; shares its name, not its weights, with [Prinster et al. 2024](../../docs/theory/online.md#online-split-cv-jab-and-mfcs)) |
 | **COP** | Online quantile update plus an *optimistic* correction from the empirical distribution of the last $`T_{\text{burnin}}`$ scores: $`\tilde g_t=\hat F_t(\tilde q_t-\eta_tg_t)-(1-\alpha)`$, $`q_{t+1}=\tilde q_{t+1}-0.5\,\eta_t\tilde g_t`$ |
 
 > **Reading online results.** These methods use earlier test labels, which is legitimate when outcomes really arrive one by

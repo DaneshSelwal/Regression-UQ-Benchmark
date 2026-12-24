@@ -4,9 +4,10 @@
 
 | | |
 |---|---|
-| **What** | Fit one model per quantile level (13 levels, 0.05 … 0.95) for each tuned regressor; the 90% interval is $`[\hat q_{0.05}(x),\hat q_{0.95}(x)]`$ |
+| **What** | Predict 13 quantile levels (0.05 … 0.95) with each tuned regressor, one pinball-loss model per level (NGBoost and PGBM: quantiles of their predictive distribution); the 90% interval is $`[\hat q_{0.05}(x),\hat q_{0.95}(x)]`$ |
 | **Guarantee** | None in finite samples: the interval is right only if both quantile models are right |
 | **Reports** | Coverage, width, pinball loss, CRPS from quantiles, quantile-crossing rate, calibration |
+| **Full mathematics** | [Quantile regression](../../docs/theory/quantile-regression.md): why the pinball loss gives a quantile, why it undercovers on small data, proofs |
 | **Notebook** | [`Quantile_Regression.ipynb`](Quantile_Regression.ipynb) |
 
 ## 1. The pinball loss

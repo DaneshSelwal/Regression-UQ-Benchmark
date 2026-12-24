@@ -116,21 +116,22 @@ only.
 | | Treeffuser | Beltran-Velez et al. (2024) | `treeffuser` (fork) | None |
 | | CARD | Han, Zheng & Zhou (2022) | Re-implemented from the official code | None |
 | Conformal: split and resampling | Split conformal | Vovk et al. (2005); Lei et al. (2018) | MAPIE, PUNCC | Finite-sample, marginal |
-| | CV+ | Barber et al. (2021) | MAPIE, PUNCC | Finite-sample (1 − 2α) |
+| | CV+ | Barber et al. (2021) | MAPIE, PUNCC | Finite-sample (1 − 2α, minus a small term) |
 | | Jackknife+-after-bootstrap (J+aB) | Kim, Xu & Barber (2020) | MAPIE | Finite-sample (1 − 2α) |
 | | Conformalized quantile regression (CQR) | Romano, Patterson & Candès (2019) | PUNCC | Finite-sample, marginal |
 | Conformal: weighted | NexCP (split, full, CV+, J+aB) | Barber et al. (2023) | Notebook implementation | Coverage gap bounded by weighted total variation |
 | Conformal: online | ACI | Gibbs & Candès (2021) | Notebook implementation | Long-run coverage |
 | | FACI | Gibbs & Candès (2024) | Ported from reference code | Long-run coverage |
 | | SF-OGD, SAOCP | Bhatnagar et al. (2023) | Ported from reference code | Long-run coverage |
-| | Online split / CV+ / J+aB, MFCS | — | Notebook implementation | Long-run coverage |
+| | Online split / CV+ / J+aB, MFCS | See [the mathematics](theory/online.md#online-split-cv-jab-and-mfcs) | Notebook implementation | None proven for these variants; about 90% expected if the rows are exchangeable |
 | | COP | Hu et al. (2026) | Following the official code | Long-run coverage |
 | Conformal: tail | Extreme CP (one-sided) | Pasche, Lam & Engelke (2025) | Following the official code | Tail coverage |
 | Learned coverage | AlphaNet / ACP with e-values | Gauthier, Bach & Jordan (2025, 2026) | Following the official code | At the learned level |
 | Single network | HCM | Choi et al. (2026) | Following the official code | None (calibrated scale) |
 
 Full bibliographic entries, with links to the reference implementations, are in
-[`references/REFERENCES.md`](references.md). The derivation of each method is in the
+[`references/REFERENCES.md`](references.md). The derivation of each method, with proofs,
+worked examples and the differences between paper and code, is in [The mathematics](theory/index.md); short summaries are in the
 [method guides](methods/index.md).
 
 **Split conformal prediction, the common building block.** The model is fitted on part of the training data, and the

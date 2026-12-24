@@ -7,6 +7,7 @@
 | **What** | Turn each tuned regressor into a 90% interval with a **finite-sample guarantee**: split conformal, CV+ and J+aB (MAPIE); split conformal, CV+ and CQR (PUNCC) |
 | **Guarantee** | $`\Pr(Y\in\hat C(X))\ge 1-\alpha`$ (split, CQR) or $`\ge1-2\alpha`$ (CV+, J+aB) if the data are exchangeable, whatever the model |
 | **Reports** | Intervals, coverage, width, conditional coverage by target bins, one workbook per model |
+| **Full mathematics** | [Foundations](../../docs/theory/foundations.md), [Split conformal and CQR](../../docs/theory/split-cqr.md), [CV+ and J+aB](../../docs/theory/cv-plus.md): derivations, proofs, and how MAPIE and PUNCC differ |
 | **Notebook** | [`Conformal Predictions(MAPIE,PUNCC).ipynb`](<Conformal Predictions(MAPIE,PUNCC).ipynb>) |
 
 *__Box 1.__ Split conformal prediction in three steps, on synthetic data.*
@@ -29,12 +30,16 @@ test score is equally likely to have any rank among them. It falls at or below t
 $`k/(m+1)\ge1-\alpha`$. The "+1" counts the test point itself. Nothing is assumed about the model: a bad model gets a valid but
 wide interval.
 
+> **In the code.** PUNCC follows these steps exactly. MAPIE 0.6 takes the scores from the half-data model but centres the interval on a model
+> refitted on all training rows, and uses a rank without the "+1", so the guarantee holds only approximately for it
+> ([details](../../docs/theory/split-cqr.md#what-the-code-does)).
+
 > **Worked example.** $`m=19`$ calibration scores, $`\alpha=0.1`$: $`k=\lceil 20\times0.9\rceil=18`$, so $`\hat q`$ is the 18th
 > smallest score. If it is 4.2 and $`\hat f(x)=30`$, the interval is [25.8, 34.2].
 
 ## 2. CV+ and jackknife+-after-bootstrap (J+aB)
 
-Split conformal spends half the data on calibration. **CV+** fits $`K=5`$ models, each without one fold, scores every
+Split conformal spends half the data on calibration. **CV+** fits $`K`$ models (10 in MAPIE, 5 in PUNCC), each without one fold, scores every
 training point with the model that did not see it ($`R_i`$), and combines:
 
 ```math

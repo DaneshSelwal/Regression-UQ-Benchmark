@@ -42,7 +42,7 @@ with v2.0.
 | 4 | Optuna search is not bit-reproducible; neural models depend on seeds | Re-running gives slightly different numbers; the stored tuning run is the one every notebook uses |
 | 5 | Kaggle's 12-hour session limit | Not run: NB6 TabNet and PGBM on sediment load (and NexCP full there); NB6 NGBoost and PGBM on pile settlement |
 | 6 | NexCP full uses a finite label grid | Intervals that reach the grid edge are lower bounds and are not ranked |
-| 7 | MFCS has no identified published source | It is reported as implemented in the original notebooks |
+| 7 | The MFCS variants do not follow a published method: they share the name of the weighted method of Prinster et al. (2024) but use no weights | They are reported as implemented in the original notebooks ([details](theory/online.md#online-split-cv-jab-and-mfcs)) |
 
 ## Python package
 

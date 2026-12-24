@@ -22,7 +22,8 @@ and an explainable boosting machine (EBM).""",
     2: """Quantile regression estimates the quantiles of the target directly instead of a single mean. Each regressor
 is refitted with the **pinball (quantile) loss** at 13 quantile levels between 0.05 and 0.95, using the
 hyperparameters from notebook 1. TabNet is trained with early stopping on a 20% validation split of the training
-data, monitored with the pinball loss of each quantile.
+data, monitored with the pinball loss of each quantile. NGBoost and PGBM are the exception: their quantiles are read
+from the predictive distribution they already provide.
 
 The 90% prediction interval is $[\\hat q_{0.05}(x), \\hat q_{0.95}(x)]$. Because the 13 quantiles are fitted
 separately, they can come out in the wrong order for a test point (*quantile crossing*); the notebook sorts them
@@ -58,31 +59,32 @@ CARD has **no coverage guarantee**; its interval is as reliable as the learned d
 the calibration and test points are exchangeable, the interval contains the true value with probability at least
 90%, whatever the model. The notebook applies six conformal methods to each of the nine tuned regressors:
 
-* MAPIE: **split conformal** (one calibration split), **CV+** (5-fold cross-conformal) and
+* MAPIE: **split conformal** (one calibration split), **CV+** (10 folds) and
   **jackknife+-after-bootstrap** (J+aB, 50 bootstrap models).
-* PUNCC: **split conformal**, **CV+**, and **conformalized quantile regression** (CQR), which calibrates a pair of
+* PUNCC: **split conformal**, **CV+** (5 folds), and **conformalized quantile regression** (CQR), which calibrates a pair of
   quantile models at 5% and 95% instead of a symmetric band around the mean.
 
-Split conformal and CQR guarantee at least 90% coverage; CV+ and J+aB guarantee at least $1 - 2\\alpha = 80\\%$ in
+Split conformal and CQR guarantee at least 90% coverage (for MAPIE's split variant this holds only
+approximately, see the mathematics pages); CV+ and J+aB guarantee at least $1 - 2\\alpha = 80\\%$ in
 the worst case and usually reach about 90% in practice. All methods target 90% ($\\alpha = 0.1$).""",
     6: """This notebook covers conformal methods that relax exchangeability or process the test points one by one.
 All of them start from **out-of-fold residuals** of the training data, so the calibration scores are honest.
 
 * **NexCP** (split, full, CV+ and J+aB) weights the calibration residuals, giving recent or similar points more
   influence; its coverage loss is bounded by how far the data drift.
-* **Online methods** (ACI, FACI, SF-OGD, SAOCP, online split, CV+ and J+aB, MFCS) reveal the test labels one at a
-  time, in their stored order, and adapt the interval radius after each point so that the long-run coverage
-  approaches 90%.
+* **Online methods** (ACI, FACI, SF-OGD, SAOCP) reveal the test labels one at a time, in their stored order, and
+  adapt the interval radius after each point so that the long-run coverage approaches 90%. Online CV+, online J+aB
+  and MFCS full add each revealed point to the calibration data; online split and MFCS split keep one fixed radius.
 * **COP** adapts the radius with a learning rate proportional to the recent range of the scores.
-* **AlphaNet conformal** learns the miscoverage level with a small network; **Extreme CP** fits a generalized
+* **AlphaNet conformal** learns the miscoverage level with a small network, so its target is not 90%; **Extreme CP** fits a generalized
   Pareto tail to the scores and gives a one-sided upper bound.
 
 Online methods learn from earlier test labels, so their widths are not directly comparable with those of the
 split methods of notebook 5. NexCP full uses a finite grid of candidate values; intervals that reach the grid edge
 are lower bounds on the true width.""",
-    7: """Adaptive coverage policies (ACP) drop the fixed 90% target. A small network (AlphaNet) learns, for every test
-point, a miscoverage level $\\tilde\\alpha(x)$, and an e-value conformal set gives an interval with coverage
-$1 - \\tilde\\alpha(x)$. The training loss trades the width of the intervals against the misses; the trade-off is
+    7: """Adaptive coverage policies (ACP) drop the fixed 90% target. A small network (AlphaNet) learns a miscoverage
+level $\\tilde\\alpha$, one per regressor and dataset in this notebook, and an e-value conformal set gives an interval
+with coverage of at least $1 - \\tilde\\alpha$. The training loss trades the width of the intervals against the misses; the trade-off is
 set by $\\lambda$: a larger $\\lambda$ makes a miss more expensive, so the policy asks for higher coverage and wider
 intervals.
 
@@ -137,15 +139,15 @@ READ = {
         "Online methods (ACI to MFCS) see the test labels one at a time; their coverage is a long-run average over the test sequence.",
     ],
     7: [
-        "**Learned level**: the mean of $1 - \\tilde\\alpha(x)$, the coverage the policy asked for. A level near 0% means the policy saturated and the result is not meaningful (⚠).",
-        "**Coverage** is compared with the learned level, not with 90%: a policy is calibrated when the two agree.",
+        "**Learned level**: $1 - \\tilde\\alpha$, the coverage the policy asked for. A level near 0% means the policy saturated and the result is not meaningful (⚠).",
+        "**Coverage** is compared with the learned level, not with 90%. It should be at least the learned level, and is usually well above it, because the e-value bound is conservative.",
         "**Width** is the mean interval width; compare it with the conformal widths of notebooks 5 and 6 for the same regressor.",
     ],
     8: [
         "**Coverage at ±kσ̂**: share of test points within $k$ predicted standard deviations; the Gaussian ideal is 68.3%, 95.4% and 99.7%.",
         "**95% interval**: coverage and mean width of HCM's 95% interval.",
         "**Spearman / Pearson**: correlation between $\\hat\\sigma$ and the absolute error. A useful uncertainty estimate has a clearly positive correlation.",
-        "**ECE**: expected calibration error of the predicted intervals over confidence levels; 0 is perfect.",
+        "**ECE**: mean gap between $\\hat\\sigma$ and the mean absolute error over bins of $\\hat\\sigma$, in target units; lower is better, but well-calibrated Gaussian errors still leave about 0.2 times the mean $\\hat\\sigma$.",
         "**RMSE, MAE, CRPS, NLL**: accuracy of HCM's own predictions and distribution.",
     ],
 }

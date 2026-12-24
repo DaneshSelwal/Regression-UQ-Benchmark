@@ -68,12 +68,26 @@ extra_css:
 
 extra_javascript:
   - javascripts/mathjax.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
 
 nav:
   - Overview: index.md
   - Pipeline & methods: pipeline.md
   - "How the results are produced": models.md
+  - "The mathematics":
+      - "How to read it": theory/index.md
+      - "Foundations": theory/foundations.md
+      - "Split conformal and CQR": theory/split-cqr.md
+      - "CV+, jackknife+, J+aB": theory/cv-plus.md
+      - "NexCP (weighted)": theory/nexcp.md
+      - "Online: ACI, FACI, SF-OGD, SAOCP, MFCS, COP": theory/online.md
+      - "Extreme CP": theory/extreme.md
+      - "Adaptive coverage policies": theory/acp.md
+      - "Quantile regression": theory/quantile-regression.md
+      - "Predictive distributions": theory/distributions.md
+      - "CARD (diffusion)": theory/card.md
+      - "Hyperspherical confidence mapping": theory/hcm.md
+      - "Metrics": theory/metrics.md
   - "Main study":
       - Concrete:
           - Overview: concrete.md

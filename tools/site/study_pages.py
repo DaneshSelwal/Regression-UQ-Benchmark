@@ -73,7 +73,7 @@ INTRO = {
        "split CP, CV+ and CQR (PUNCC).",
     6: "Weighted conformal prediction (NexCP) and online methods that update the interval radius as test points arrive "
        "(ACI, FACI, SF-OGD, SAOCP, online split / CV+ / J+aB, MFCS, COP), with AlphaNet conformal and Extreme CP.",
-    7: "Adaptive coverage policies learn a per-point coverage level with e-value conformal sets, trading the fixed 90% "
+    7: "Adaptive coverage policies learn the coverage level with e-value conformal sets, trading the fixed 90% "
        "target for narrower intervals where the model is reliable.",
     8: "A single network predicts the value and its uncertainty on a hypersphere (HCM); intervals at ±1σ, ±2σ and ±3σ.",
 }

@@ -7,6 +7,7 @@
 | **What** | One neural network predicts the target and its uncertainty in a single forward pass, without sampling |
 | **Guarantee** | None; a scale factor is calibrated on a validation split |
 | **Reports** | Coverage at 1/2/3σ, 95% interval coverage and width, RMSE, MAE, CRPS, NLL, regression ECE, Spearman correlation between absolute error and σ̂ |
+| **Full mathematics** | [HCM](../../docs/theory/hcm.md): what the direction vector converges to and what its length measures |
 | **Notebook** | [`Hyperspherical_Confidence_Mapping(HCM).ipynb`](<Hyperspherical_Confidence_Mapping(HCM).ipynb>) |
 
 ## 1. Lift, split, predict

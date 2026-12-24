@@ -64,7 +64,7 @@ flowchart TB
 
 Conformal methods (05, 06) never retrain the model for a test point, except NexCP Full and MFCS Full, which refit
 it with candidate labels or revealed test points. ACP (07) adds a small network, AlphaNet (32 ReLU units, sigmoid
-output), that chooses the level α̃ for each point.
+output), that chooses the level α̃ (one per regressor and dataset).
 
 ## 4. Quantile regression and CQR (notebooks 02, 05)
 

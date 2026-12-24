@@ -7,6 +7,7 @@
 | **What** | A denoising diffusion model generates samples of $`Y\mid x`$, guided by each tuned regressor's point prediction |
 | **Guarantee** | None |
 | **Reports** | Samples → mean, std, Gaussian 90% interval, CRPS, NLL, PIT, calibration, one workbook per guide model |
+| **Full mathematics** | [CARD](../../docs/theory/card.md): the diffusion derived on the residual of the guide, and why the intervals are narrow |
 | **Notebook** | [`Probabilistic__Distribution(CARD).ipynb`](<Probabilistic__Distribution(CARD).ipynb>) |
 
 ## 1. Forward process: noise that drifts towards the guide

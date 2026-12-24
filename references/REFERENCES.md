@@ -51,6 +51,8 @@ Entries marked **[fix]** are the sources the changes in `CHANGELOG_FIXES.md` wer
 - Beltran-Velez, N. et al. (2024). *Treeffuser: Probabilistic Predictions via Conditional Diffusions with Gradient-Boosted Trees.* NeurIPS. https://github.com/blei-lab/treeffuser (fork used: https://github.com/DaneshSelwal/treeffuser; fix T1) **[fix]**
 - Han, X., Zheng, H. & Zhou, M. (2022). *CARD: Classification and Regression Diffusion Models.* NeurIPS. https://github.com/XzwHan/CARD (fix C1) **[fix]**
 - Ho, J., Jain, A. & Abbeel, P. (2020). *Denoising Diffusion Probabilistic Models.* NeurIPS. (diffusion background for CARD / Treeffuser)
+- Song, Y. et al. (2021). *Score-Based Generative Modeling through Stochastic Differential Equations.* ICLR. (score matching and the reverse SDE behind Treeffuser)
+- Anderson, B. D. O. (1982). *Reverse-Time Diffusion Equation Models.* Stochastic Processes and their Applications 12(3).
 - Kuleshov, V., Fenner, N. & Ermon, S. (2018). *Accurate Uncertainties for Deep Learning Using Calibrated Regression.* ICML. (calibration curves, PIT)
 - Gneiting, T., Balabdaoui, F. & Raftery, A. E. (2007). *Probabilistic Forecasts, Calibration and Sharpness.* JRSS-B 69(2). (sharpness, PIT)
 
@@ -58,6 +60,10 @@ Entries marked **[fix]** are the sources the changes in `CHANGELOG_FIXES.md` wer
 - Vovk, V., Gammerman, A. & Shafer, G. (2005). *Algorithmic Learning in a Random World.* Springer.
 - Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J. & Wasserman, L. (2018). *Distribution-Free Predictive Inference for Regression.* JASA 113. (split conformal)
 - Angelopoulos, A. N. & Bates, S. (2023). *Conformal Prediction: A Gentle Introduction.* Foundations and Trends in ML. Copy in `references/papers/Gentle_Intro_to_Conformal_Prediction.pdf`.
+- Papadopoulos, H., Proedrou, K., Vovk, V. & Gammerman, A. (2002). *Inductive Confidence Machines for Regression.* ECML. (first split conformal regression)
+- Vovk, V. (2012). *Conditional Validity of Inductive Conformal Predictors.* ACML, PMLR 25. (coverage given the calibration set)
+- Lei, J. & Wasserman, L. (2014). *Distribution-Free Prediction Bands for Non-parametric Regression.* JRSS-B 76(1). (limits of conditional coverage)
+- Barber, R. F., Candès, E. J., Ramdas, A. & Tibshirani, R. J. (2021). *The Limits of Distribution-Free Conditional Predictive Inference.* Information and Inference 10(2).
 - Romano, Y., Patterson, E. & Candès, E. (2019). *Conformalized Quantile Regression.* NeurIPS. (fix M1) **[fix]**
 - Barber, R. F., Candès, E. J., Ramdas, A. & Tibshirani, R. J. (2021). *Predictive Inference with the Jackknife+.* Annals of Statistics 49(1). (CV+, Jackknife+, fix M3) **[fix]**
 - Kim, B., Xu, C. & Barber, R. F. (2020). *Predictive Inference Is Free with the Jackknife+-after-Bootstrap.* NeurIPS. (fixes M3, N3) **[fix]**
@@ -74,7 +80,9 @@ Entries marked **[fix]** are the sources the changes in `CHANGELOG_FIXES.md` wer
 - Hu, Wu, Xia & Zou (2026). *Distribution-informed Online Conformal Prediction* (COP). ICLR. https://arxiv.org/abs/2512.07770. Code: https://github.com/creator-xi/Conformal-Optimistic-Prediction (`core/methods.py`, `COP`; fix N8). **[fix]**
 - Pasche, O. C., Lam, H. & Engelke, S. (2025). *Extreme Conformal Prediction: Reliable Intervals for High-Impact Events.* https://arxiv.org/abs/2505.08578. Code: https://github.com/opasche/ExtremeConformal (CRAN `ExtremeConformal`, `R/Conformal_EQR.R`: `GPD_quantiles`, `conformalize_GPD_max`; fix N9). **[fix]**
 - Pickands, J. (1975). *Statistical Inference Using Extreme Order Statistics.* Annals of Statistics 3(1). (Generalized Pareto tail; scipy `genpareto`)
-- MFCS: no source found in the repo; kept as written at the user's request.
+- MFCS: the notebook's variants are kept as written and follow no published method. The name is that of *multistep feedback covariate shift*: Prinster, D., Stanton, S., Liu, A. & Saria, S. (2024). *Conformal Validity Guarantees Exist for Any Data Distribution (and How to Find Them).* ICML, PMLR 235:41086–41118. https://arxiv.org/abs/2405.06627. That method weights the calibration scores; the notebook does not.
+- Angelopoulos, A. N., Barber, R. F. & Bates, S. (2024). *Online Conformal Prediction with Decaying Step Sizes.* ICML, PMLR 235:1616–1630. https://arxiv.org/abs/2402.01139 (long-run coverage for changing step sizes; used for the SF-OGD bound on the mathematics pages)
+- Balkema, A. A. & de Haan, L. (1974). *Residual Life Time at Great Age.* Annals of Probability 2(5). (generalized Pareto limit)
 
 ## 8. Adaptive Coverage Policies (AlphaNet) notebook and AlphaNet in the NEXCP notebook
 - Gauthier, E., Bach, F. & Jordan, M. I. (2026). *Adaptive Coverage Policies in Conformal Prediction.* AISTATS, PMLR 300:3196–3204. https://arxiv.org/abs/2510.04318. Official code (verified): https://github.com/GauthierE/adaptive-coverage-policies (`regression/regression.ipynb`; `classification/selection-lambda.ipynb` picks λ by bisection to a target mean size, never by comparing losses across λ). Eq. 2–9; fixes N10, A1, A2. **[fix]**
