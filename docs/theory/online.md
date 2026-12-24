@@ -20,7 +20,7 @@ Predict, look at the true value, adjust. If the last interval missed, make the n
 | $t=1,\dots,T$ | time: the position of a row in the test stream |
 | $s_t=\lvert y_t-\hat f(x_t)\rvert$ | score, revealed only after the interval for $t$ is issued |
 | $q_t$ | radius used at time $t$, so $\hat C_t=\hat f(x_t)\pm q_t$ |
-| $\mathrm{err}_t=\mathbb 1\{s_t>q_t\}$ | 1 for a miss |
+| $\mathrm{err}_t=\mathbf 1\{s_t>q_t\}$ | 1 for a miss |
 | $\gamma,\ \eta_t$ | step sizes |
 
 Assumptions: **none about the data**. The sequence may drift, jump, or be chosen by an opponent. The price is that the promise concerns the *average over time*, and that the true value of every row must become known before the next prediction.
@@ -92,7 +92,7 @@ The guarantee becomes meaningful after thousands of steps.
 **Derivation.**
 
 1. After seeing $s_t$, compute $\beta_t$, the share of past scores that are at least $s_t$. The set at level $a$ covers $y_t$ when $a\le\beta_t$ (up to ties), so $\beta_t$ is *the level that would have been just right*.
-2. Score each expert $i$ by the pinball loss $\ell(\beta_t,\alpha_t^i)=\rho_\alpha(\beta_t-\alpha_t^i)$. A gradient step on this loss is $\alpha^i\leftarrow\alpha^i+\gamma_i(\alpha-\mathbb 1\{\alpha^i>\beta_t\})$, which is exactly ACI's update. **ACI is online quantile regression on the levels $\beta_t$.**
+2. Score each expert $i$ by the pinball loss $\ell(\beta_t,\alpha_t^i)=\rho_\alpha(\beta_t-\alpha_t^i)$. A gradient step on this loss is $\alpha^i\leftarrow\alpha^i+\gamma_i(\alpha-\mathbf 1\{\alpha^i>\beta_t\})$, which is exactly ACI's update. **ACI is online quantile regression on the levels $\beta_t$.**
 3. Combine the experts with exponential weights, $w_i\propto w_i\,e^{-\eta\ell(\beta_t,\alpha_t^i)}$, and mix in a small share $\sigma/k$ for every expert. Without that share, an expert that was bad for a long time could not come back after a change.
 
 **Guarantee.** The paper bounds the *regret* on any time window: the average loss is close to that of the best slowly changing sequence of levels, with a gap that grows with the amount of drift (their Thm 3.1). Long-run coverage of exactly $\alpha$ is proved when $\eta$ and $\sigma$ shrink to zero over time. With constant values, as here, it is approximate.

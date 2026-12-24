@@ -56,7 +56,7 @@ There is **no** assumption that the rows are exchangeable. The price is that the
 1. A miss means $s_{n+1}>\hat q$. Placing the test row's mass at $s_{n+1}$ instead of $+\infty$ can only lower the quantile, and one can check that a
    miss happens exactly when $s_{n+1}>Q(s)$, where $Q(s)=\mathrm{Quantile}_{1-\alpha}\bigl(\sum_{i\le n+1}\tilde w_i\delta_{s_i}\bigr)$. Call index $j$
    **strange** in the list $s$ if $s_j>Q(s)$. By the definition of a quantile, the strange indices have total weight at most $\alpha$: $\sum_j\tilde
-   w_j\mathbb 1\{j\text{ strange in }s\}\le\alpha$, for *any* list $s$.
+   w_j\mathbf 1\{j\text{ strange in }s\}\le\alpha$, for *any* list $s$.
 2. Pick a random index $K$ with $\Pr(K=i)=\tilde w_i$, independent of the data. Swapping entries $K$ and $n+1$ gives the list $s(Z^K)$. The test row is
    strange in $s(Z)$ with probability
 
@@ -120,7 +120,7 @@ $1/86.0=1.2\%$ of the mass. The effective number of rows, $(\sum w)^2/\sum w^2$ 
 * **NexCP split** uses 5-fold **out-of-fold** errors with a centre fitted on all training rows. This uses every row, but the scores and the centre come from different models, so the
   theorem, which assumes one pre-fitted model, does not apply literally. It is the same situation as for [MAPIE's split](split-cqr.md#what-the-code-does).
 * **NexCP full** refits the model on the training rows plus $(x,y)$ for candidate values $y$ on a 50-point grid over $\hat f(x)\pm2\hat q$. It keeps $y$ when
-  $\sum_i\tilde w_i\mathbb 1\{R_i^y<R_{n+1}^y\}<1-\alpha$, which is the definition of $R_{n+1}^y\le\mathrm{Quantile}_{1-\alpha}$, and reports the smallest and largest kept value. The errors here
+  $\sum_i\tilde w_i\mathbf 1\{R_i^y<R_{n+1}^y\}<1-\alpha$, which is the definition of $R_{n+1}^y\le\mathrm{Quantile}_{1-\alpha}$, and reports the smallest and largest kept value. The errors here
   are *in-sample*, which is allowed: the test row is in the sample too, so all errors are equally flattered.
 * **NexCP CV+ and J+aB** apply the weighted quantile to the upper and lower votes of [CV+](cv-plus.md#derivation).
 * If a quantile is $+\infty$, the code reports the largest observed error instead and says so in the note column.

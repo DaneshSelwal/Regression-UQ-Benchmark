@@ -22,7 +22,7 @@ prediction moves up until only 5% of the truth lies above it.
 | $\tau\in(0,1)$ | quantile level |
 | $F_x$ | distribution function of $Y$ given $X=x$ |
 | $q_\tau(x)=\inf\{q:F_x(q)\ge\tau\}$ | the true conditional quantile |
-| $\rho_\tau(u)=u\,(\tau-\mathbb 1\{u<0\})$ | pinball loss of the error $u=y-q$ |
+| $\rho_\tau(u)=u\,(\tau-\mathbf 1\{u<0\})$ | pinball loss of the error $u=y-q$ |
 
 Assumptions: the training and test rows follow the same distribution, and the model class is rich enough, and the sample large enough, to
 learn $q_\tau(x)$. The second is the demanding one.

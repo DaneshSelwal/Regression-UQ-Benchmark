@@ -69,7 +69,7 @@ CV+ is the same with $K$ models instead of $n$: all rows of a fold share one mod
 model without both of them. Let
 
 $$
-R_{ij}=\bigl\lvert Y_i-\tilde f^{(-i,-j)}(X_i)\bigr\rvert ,\qquad A_{ij}=\mathbb 1\{R_{ij}>R_{ji}\}.
+R_{ij}=\bigl\lvert Y_i-\tilde f^{(-i,-j)}(X_i)\bigr\rvert ,\qquad A_{ij}=\mathbf 1\{R_{ij}>R_{ji}\}.
 $$
 
 Both numbers in a match come from the *same* model, which has seen neither row, so the comparison is fair. Say that row $i$ "loses" to

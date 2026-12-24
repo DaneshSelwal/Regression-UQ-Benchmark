@@ -33,7 +33,7 @@ The test set is processed as a stream: interval for point $`t`$ first, then its 
 **ACI** adjusts the level it asks for ($`\gamma=0.005`$):
 
 ```math
-\alpha_{t+1}=\alpha_t+\gamma\,(\alpha-\mathrm{err}_t),\qquad \mathrm{err}_t=\mathbb 1\{y_t\notin\hat C_t\}
+\alpha_{t+1}=\alpha_t+\gamma\,(\alpha-\mathrm{err}_t),\qquad \mathrm{err}_t=\mathbf 1\{y_t\notin\hat C_t\}
 ```
 
 After a miss the requested level drops, so the next interval is wider. Summing the update gives
@@ -42,7 +42,7 @@ $`\bigl|\tfrac1T\sum_t\mathrm{err}_t-\alpha\bigr|\le\frac{\max(\alpha_1,1-\alpha
 | Method | Idea |
 |---|---|
 | **FACI** | Runs ACI for 8 step sizes $`\gamma=0.001\cdot2^k`$ and mixes them with exponential weights on their pinball loss |
-| **SF-OGD** | Online gradient descent on the radius itself, $`q_{t+1}=q_t-\eta\,\nabla_t/\sqrt{\sum_{s\le t}\nabla_s^2}`$, $`\nabla_t=\alpha-\mathbb 1\{s_t>q_t\}`$ |
+| **SF-OGD** | Online gradient descent on the radius itself, $`q_{t+1}=q_t-\eta\,\nabla_t/\sqrt{\sum_{s\le t}\nabla_s^2}`$, $`\nabla_t=\alpha-\mathbf 1\{s_t>q_t\}`$ |
 | **SAOCP** | SF-OGD experts started at different times, combined by coin betting: low regret on every time window |
 | **Online split / MFCS Split** | Fixed radius: conformal quantile of the out-of-fold residuals (identical in the code) |
 | **Online CV+ / J+aB** | CV+ / J+aB whose calibration set grows with each revealed test residual |

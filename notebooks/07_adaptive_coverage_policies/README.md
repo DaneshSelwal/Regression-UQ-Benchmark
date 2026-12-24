@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **What** | A small network (AlphaNet) chooses the coverage level $`1-\tilde\alpha`$; conformal e-values make the set valid at that learned level. In this notebook the level is one number per regressor and dataset, not one per test point |
-| **Guarantee** | $`\mathbb E\bigl[\mathbb 1\{Y\notin\hat C\}/\tilde\alpha(X)\bigr]\le1`$: compare coverage with the *learned* target, not with 90% |
+| **Guarantee** | $`\mathbb E\bigl[\mathbf 1\{Y\notin\hat C\}/\tilde\alpha(X)\bigr]\le1`$: compare coverage with the *learned* target, not with 90% |
 | **Reports** | Learned α̃, target coverage, realised coverage, width, λ comparison, training curves |
 | **Full mathematics** | [ACP and AlphaNet](../../docs/theory/acp.md): e-values, the proof, and a closed form for the learned level |
 | **Notebook** | [`Adaptive_Coverage_Policies(ACP).ipynb`](<Adaptive_Coverage_Policies(ACP).ipynb>) |

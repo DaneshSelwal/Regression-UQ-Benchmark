@@ -13,7 +13,7 @@
 ## 1. The pinball loss
 
 ```math
-\rho_\tau(r)=r\,\bigl(\tau-\mathbb 1\{r<0\}\bigr)=\begin{cases}\tau\,r & r\ge 0\\ (\tau-1)\,r & r<0\end{cases},\qquad r=y-q
+\rho_\tau(r)=r\,\bigl(\tau-\mathbf 1\{r<0\}\bigr)=\begin{cases}\tau\,r & r\ge 0\\ (\tau-1)\,r & r<0\end{cases},\qquad r=y-q
 ```
 
 **Interpretation.** A prediction below the truth costs $`\tau`$ per unit, a prediction above it costs $`1-\tau`$. For
@@ -36,7 +36,7 @@ increases the pinball loss.
 The CRPS of a predictive distribution $`F`$ equals twice the pinball loss averaged over all levels:
 
 ```math
-\mathrm{CRPS}(F,y)=\int_{-\infty}^{\infty}\bigl(F(z)-\mathbb 1\{z\ge y\}\bigr)^2\,dz=2\int_0^1\rho_\tau\bigl(y-F^{-1}(\tau)\bigr)\,d\tau
+\mathrm{CRPS}(F,y)=\int_{-\infty}^{\infty}\bigl(F(z)-\mathbf 1\{z\ge y\}\bigr)^2\,dz=2\int_0^1\rho_\tau\bigl(y-F^{-1}(\tau)\bigr)\,d\tau
 \;\approx\;2\sum_{j}w_j\,\rho_{\tau_j}\bigl(y-\hat q_{\tau_j}\bigr)
 ```
 

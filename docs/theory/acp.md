@@ -56,10 +56,10 @@ valid for $\tilde\alpha>1/(n+1)$; for smaller levels the set is the whole line. 
     For **any** level $\tilde\alpha>0$, even one computed from the calibration data and the test features,
 
     $$
-    \mathbb E\Bigl[\frac{\mathbb 1\{Y_{n+1}\notin\hat C\}}{\tilde\alpha}\Bigr]\ \le\ 1 .
+    \mathbb E\Bigl[\frac{\mathbf 1\{Y_{n+1}\notin\hat C\}}{\tilde\alpha}\Bigr]\ \le\ 1 .
     $$
 
-**Proof.** A miss means $e(Y_{n+1})\ge1/\tilde\alpha$. So $\mathbb 1\{\text{miss}\}/\tilde\alpha\le e(Y_{n+1})$ holds for *every* outcome, whatever rule produced $\tilde\alpha$. Take expectations and use the lemma. $\blacksquare$
+**Proof.** A miss means $e(Y_{n+1})\ge1/\tilde\alpha$. So $\mathbf 1\{\text{miss}\}/\tilde\alpha\le e(Y_{n+1})$ holds for *every* outcome, whatever rule produced $\tilde\alpha$. Take expectations and use the lemma. $\blacksquare$
 
 This is Markov's inequality before the expectation is taken, and that is why the level may depend on the data. If $\tilde\alpha$ is a constant, the statement becomes $\Pr(\text{miss})\le\tilde\alpha$. An ordinary conformal quantile has no such property: choosing its level after seeing the data invalidates it.
 

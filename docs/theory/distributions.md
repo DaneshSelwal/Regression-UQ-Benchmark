@@ -152,7 +152,7 @@ Ask the trained trees which training rows they consider **similar** to the new o
 
 ### Symbols and assumptions
 
-$A(x,x_i)=\sum_{t=1}^{M}\mathbb 1\{\text{tree }t\text{ puts }x\text{ and }x_i\text{ in the same leaf}\}$ is the affinity; $\mathcal N_k(x)$ the $k$ rows with the largest affinity. Assumption: rows that the trees treat alike have similar distributions of $Y$.
+$A(x,x_i)=\sum_{t=1}^{M}\mathbf 1\{\text{tree }t\text{ puts }x\text{ and }x_i\text{ in the same leaf}\}$ is the affinity; $\mathcal N_k(x)$ the $k$ rows with the largest affinity. Assumption: rows that the trees treat alike have similar distributions of $Y$.
 
 ### Derivation
 

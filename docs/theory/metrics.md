@@ -26,7 +26,7 @@ Is the statement **true** (calibration)? Is it **useful** (sharpness)? An interv
 ## Coverage and width
 
 $$
-\hat c=\frac1n\sum_{i}\mathbb 1\{l_i\le y_i\le u_i\},\qquad \text{width}=\frac1n\sum_i(u_i-l_i).
+\hat c=\frac1n\sum_{i}\mathbf 1\{l_i\le y_i\le u_i\},\qquad \text{width}=\frac1n\sum_i(u_i-l_i).
 $$
 
 $\hat c$ is a proportion estimated from $n$ rows, with standard error $\sqrt{0.09/n}$ at 90%: 3.1 percentage points for Concrete and 6.1 for the 24 rows of Pile. The validity threshold and its limits are derived in [Foundations](foundations.md#what-the-validity-threshold-tests).
@@ -38,7 +38,7 @@ $\hat c$ is a proportion estimated from $n$ rows, with standard error $\sqrt{0.0
 The *continuous ranked probability score* compares the forecast distribution function $F$ with the step function of the observed value:
 
 $$
-\mathrm{CRPS}(F,y)=\int_{-\infty}^\infty\bigl(F(z)-\mathbb 1\{z\ge y\}\bigr)^2dz .
+\mathrm{CRPS}(F,y)=\int_{-\infty}^\infty\bigl(F(z)-\mathbf 1\{z\ge y\}\bigr)^2dz .
 $$
 
 For a point forecast it equals the absolute error, so it is a mean absolute error extended to distributions, in the same units.
@@ -46,7 +46,7 @@ For a point forecast it equals the absolute error, so it is a mean absolute erro
 !!! abstract "The CRPS is proper"
     If $Y$ has distribution function $G$, then $\displaystyle\mathbb E\,\mathrm{CRPS}(F,Y)=\int(F-G)^2dz+\int G(1-G)\,dz$. The first term is 0 only for $F=G$; the second does not depend on the forecast.
 
-**Proof.** For fixed $z$, $B=\mathbb 1\{z\ge Y\}$ is 1 with probability $G(z)$, so $\mathbb E(F-B)^2=(F-G)^2+G(1-G)$. Integrate over $z$. $\blacksquare$
+**Proof.** For fixed $z$, $B=\mathbf 1\{z\ge Y\}$ is 1 with probability $G(z)$, so $\mathbb E(F-B)^2=(F-G)^2+G(1-G)$. Integrate over $z$. $\blacksquare$
 
 A forecaster cannot gain by stating anything other than their true belief.
 
@@ -68,7 +68,7 @@ $$
 !!! abstract "The CRPS is twice the average pinball loss"
     $\displaystyle\mathrm{CRPS}(F,y)=2\int_0^1\rho_\tau\bigl(y-F^{-1}(\tau)\bigr)\,d\tau .$
 
-**Proof.** Write the pinball loss as an area: $\rho_\tau(y-q)=\int\bigl[(1-\tau)\mathbb 1\{y\le z<q\}+\tau\,\mathbb 1\{q\le z<y\}\bigr]dz$. Put $q=F^{-1}(\tau)$, use that $z<F^{-1}(\tau)$ exactly when $\tau>F(z)$, and integrate over $\tau$ first. For $z\ge y$ this gives $\int_{F(z)}^1(1-\tau)d\tau=\tfrac12(1-F(z))^2$. For $z<y$ it gives
+**Proof.** Write the pinball loss as an area: $\rho_\tau(y-q)=\int\bigl[(1-\tau)\mathbf 1\{y\le z<q\}+\tau\,\mathbf 1\{q\le z<y\}\bigr]dz$. Put $q=F^{-1}(\tau)$, use that $z<F^{-1}(\tau)$ exactly when $\tau>F(z)$, and integrate over $\tau$ first. For $z\ge y$ this gives $\int_{F(z)}^1(1-\tau)d\tau=\tfrac12(1-F(z))^2$. For $z<y$ it gives
 $\int_0^{F(z)}\tau\,d\tau=\tfrac12F(z)^2$. Together these are half of the CRPS integrand. $\blacksquare$
 
 Notebook 2 has 13 unevenly spaced levels, so each level gets the share $w_j$ of $[0,1]$ that is closest to it (FIX Q4):

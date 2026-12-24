@@ -52,7 +52,7 @@ marked *our derivation* are worked out on the page from the code or the loss fun
 | $\hat q_\tau(x)$ | predicted quantile at level $\tau$ |
 | $\hat\mu(x), \hat\sigma(x)$ | mean and standard deviation of a predictive distribution |
 | $\Phi, \varphi$ | distribution function and density of the standard normal |
-| $\mathbb 1\{A\}$ | 1 if $A$ is true, 0 otherwise |
+| $\mathbf 1\{A\}$ | 1 if $A$ is true, 0 otherwise |
 | $\lceil a\rceil$, $\lfloor a\rfloor$ | $a$ rounded up, $a$ rounded down |
 
 ## What is actually guaranteed
@@ -64,7 +64,7 @@ marked *our derivation* are worked out on the page from the code or the loss fun
 | $\Pr(Y\in\hat C)\ge 1-\alpha$ for any $n$ and any model | Split conformal (PUNCC), CQR | Exchangeable rows |
 | $\Pr(Y\in\hat C)\ge 1-2\alpha$, minus a small term for CV+ | CV+, jackknife+, J+aB | Exchangeable rows |
 | $1-\alpha$ minus a drift term | NexCP split and full, as published | Weights fixed in advance |
-| $\mathbb E[\mathbb 1\{\text{miss}\}/\tilde\alpha]\le 1$ | ACP | Exchangeable rows; compare with the *learned* level |
+| $\mathbb E[\mathbf 1\{\text{miss}\}/\tilde\alpha]\le 1$ | ACP | Exchangeable rows; compare with the *learned* level |
 | The miss rate **averaged over time** tends to $\alpha$ | ACI, SF-OGD, COP | Nothing about the data, but many time steps |
 | Correct only if the fitted model is correct | Quantile regression, NGBoost, PGBM, IBUG, Treeffuser, CARD, HCM, Extreme CP | The model, or the tail approximation |
 
